@@ -16,13 +16,23 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 class SilentYTDLLogger:
-    def debug(self, msg): pass
-    def warning(self, msg): pass
-    def error(self, msg): pass
+    def debug(self, msg):
+        pass
+    def warning(self, msg):
+        pass
+    def error(self, msg):
+        pass
 
 def ensure_edge_tts_installed():
     try:
-        subprocess.run(["edge-tts", "--version"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10, check=True)
+        subprocess.run(
+            ["edge-tts", "--version"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+            check=True,
+        )
     except Exception:
         log("[INIT] Installing edge-tts for neural voiceover...")
         try:
@@ -34,11 +44,8 @@ def ensure_edge_tts_installed():
 # 1. CORE CONFIGURATION & FLEET RULES
 # ==========================================
 META_TOKENS = [
-    t.strip() for t in [
-        os.getenv("META_TOKEN_1"),
-        os.getenv("META_TOKEN_2"),
-        os.getenv("META_TOKEN_3"),
-    ]
+    t.strip()
+    for t in [os.getenv("META_TOKEN_1"), os.getenv("META_TOKEN_2"), os.getenv("META_TOKEN_3")]
     if t and t.strip()
 ]
 
@@ -80,18 +87,18 @@ TARGET_IG_ACCOUNTS_TO_SCRAPE = _ENV_SOURCES if _ENV_SOURCES else DEFAULT_TARGET_
 USER_AGENTS = [
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3 Safari/605.1.15"
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3 Safari/605.1.15",
 ]
 
 BROWSER_HEADERS = {
     "User-Agent": USER_AGENTS[0],
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9"
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
 BOT_EMBED_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
-    "Accept": "*/*"
+    "Accept": "*/*",
 }
 
 # ==========================================
@@ -209,7 +216,10 @@ def append_to_set_file(filepath, identifier, memory_set):
 
 def get_media_duration(input_path):
     try:
-        cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", input_path]
+        cmd = [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", input_path,
+        ]
         res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
         return float(res.stdout.decode("utf-8").strip())
     except Exception:
@@ -225,7 +235,7 @@ def verify_high_quality_reel_source(video_path):
         cmd = [
             "ffprobe", "-v", "error", "-select_streams", "v:0",
             "-show_entries", "stream=width,height,nb_frames",
-            "-of", "default=noprint_wrappers=1:nokey=1", video_path
+            "-of", "default=noprint_wrappers=1:nokey=1", video_path,
         ]
         res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
         lines = [x.strip() for x in res.stdout.decode("utf-8").strip().splitlines() if x.strip()]
@@ -276,13 +286,10 @@ def register_shortcode(handle, sc, v_url, seen_shortcodes, dead_shortcodes, disc
 def extract_all_shortcodes_from_text(handle, raw_text, seen_shortcodes, dead_shortcodes, discovered_pool_set, catalog):
     added = 0
     clean = unescape_ig_payload(raw_text)
-    # 1. Direct shortcode + video_url pairs
     for m in re.finditer(r'"shortcode"\s*:\s*"([A-Za-z0-9_-]{8,15})".{0,1200}?"video_url"\s*:\s*"(https?://[^"]+)"', clean, re.DOTALL):
         added += register_shortcode(handle, m.group(1), m.group(2), seen_shortcodes, dead_shortcodes, discovered_pool_set, catalog)
-    # 2. All JSON shortcode fields (fixes the nested dimensions object bug)
     for sc in re.findall(r'"shortcode"\s*:\s*"([A-Za-z0-9_-]{8,15})"', clean):
         added += register_shortcode(handle, sc, "", seen_shortcodes, dead_shortcodes, discovered_pool_set, catalog)
-    # 3. All /reel/SHORTCODE and /p/SHORTCODE links in HTML or Markdown
     for sc in re.findall(r'instagram\.com/(?:[A-Za-z0-9_.-]+/)?(?:reel|reels|p)/([A-Za-z0-9_-]{8,15})', clean):
         added += register_shortcode(handle, sc, "", seen_shortcodes, dead_shortcodes, discovered_pool_set, catalog)
     for sc in re.findall(r'/(?:reel|reels|p)/([A-Za-z0-9_-]{8,15})/', clean):
@@ -293,7 +300,6 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
     count = 0
     session = requests.Session()
 
-    # LAYER 1: Instagram Embed & Captioned Embed (Unrestricted JSON + HTML parser)
     for embed_url in [f"https://www.instagram.com/{handle}/embed/captioned/", f"https://www.instagram.com/{handle}/embed/"]:
         try:
             headers = dict(BROWSER_HEADERS)
@@ -304,7 +310,6 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
         except Exception:
             pass
 
-    # LAYER 2: Instagram Web Profile Info API + GraphQL 50-Reel Deep Pagination
     try:
         api_headers = {
             "User-Agent": random.choice(USER_AGENTS),
@@ -313,7 +318,7 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
             "X-IG-WWW-Claim": "0",
             "X-Requested-With": "XMLHttpRequest",
             "Accept": "*/*",
-            "Referer": f"https://www.instagram.com/{handle}/"
+            "Referer": f"https://www.instagram.com/{handle}/",
         }
         info_url = f"https://www.instagram.com/api/v1/users/web_profile_info/?username={handle}"
         r = session.get(info_url, headers=api_headers, timeout=15)
@@ -331,11 +336,10 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
     except Exception:
         pass
 
-    # LAYER 3: Public Web Mirrors & Jina Reader Proxy (Bypasses Datacenter IP Blocks)
     mirror_urls = [
         f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/",
         f"https://r.jina.ai/https://www.instagram.com/{handle}/",
-        f"https://www.ddinstagram.com/u/{handle}"
+        f"https://www.ddinstagram.com/u/{handle}",
     ]
     for m_url in mirror_urls:
         if count >= 12:
@@ -347,7 +351,6 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
         except Exception:
             pass
 
-    # LAYER 4: yt-dlp Flat Profile Extraction
     if count < 8:
         for profile_url in [f"https://www.instagram.com/{handle}/reels/", f"https://www.instagram.com/{handle}/"]:
             try:
@@ -358,7 +361,7 @@ def harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, 
                     "no_warnings": True,
                     "logger": SilentYTDLLogger(),
                     "socket_timeout": 12,
-                    "http_headers": BROWSER_HEADERS
+                    "http_headers": BROWSER_HEADERS,
                 }
                 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                     info = ydl.extract_info(profile_url, download=False)
@@ -391,13 +394,11 @@ def build_master_reel_catalog_once(dead_shortcodes):
     active_handles_set = set(clean_handles)
     random.shuffle(clean_handles)
 
-    # 1. Harvest live reels across all target accounts
     for handle in clean_handles:
         c = harvest_handle_all_existing_reels(handle, seen_shortcodes, dead_shortcodes, discovered_pool_set, catalog)
         log(f"[CATALOG] Harvested {c} new Reels from @{handle}")
         time.sleep(random.uniform(1.0, 2.2))
 
-    # 2. Load all previously discovered Reels from persistent pool for active handles
     restored = 0
     for entry in discovered_pool_set:
         if "|" in entry:
@@ -409,7 +410,6 @@ def build_master_reel_catalog_once(dead_shortcodes):
                 catalog.append((cid, "", f"https://www.instagram.com/reel/{sc}/", h))
                 restored += 1
 
-    # 3. Optional manual backup links if reel_links.txt has any
     if os.path.exists(LINKS_FILE):
         try:
             with open(LINKS_FILE, "r", encoding="utf-8") as f:
@@ -458,7 +458,7 @@ def try_route_bot_proxies(shortcode, out_path):
                         return True
                     if os.path.exists(out_path):
                         os.remove(out_path)
-               clean_html = unescape_ig_payload(r.text)
+                clean_html = unescape_ig_payload(r.text)
                 og_urls = re.findall(r'<meta[^>]+property="og:video(?::secure_url)?"[^>]+content="(https?://[^"]+)"', clean_html)
                 for og_u in og_urls:
                     if save_and_verify_stream(og_u, out_path):
@@ -468,8 +468,7 @@ def try_route_bot_proxies(shortcode, out_path):
     try:
         vx_api = f"https://api.vxinstagram.com/reel/{shortcode}"
         r = requests.get(vx_api, headers=BOT_EMBED_HEADERS, timeout=15)
-        if r.status_code == 200 and r.text.strip().startswith("{"):
-            for m in r.json().get("media_extended") or []:
+        if r.status_code == 200 and r.text.strip().startswith("{"):for m in r.json().get("media_extended") or []:
                 if m.get("type") in ("video", "reel", None) and save_and_verify_stream(m.get("url", ""), out_path):
                     return True
     except Exception:
@@ -484,7 +483,7 @@ def try_route_graphql_and_ytdlp(shortcode, clean_url, out_path):
                 "X-IG-App-ID": "936619743392459",
                 "Content-Type": "application/x-www-form-urlencoded",
                 "Origin": "https://www.instagram.com",
-                "Referer": clean_url
+                "Referer": clean_url,
             }
             gql_data = {"variables": json.dumps({"shortcode": shortcode}), "doc_id": doc_id}
             r = requests.post("https://www.instagram.com/graphql/query", headers=gql_headers, data=gql_data, timeout=15)
@@ -503,7 +502,7 @@ def try_route_graphql_and_ytdlp(shortcode, clean_url, out_path):
         "no_warnings": True,
         "logger": SilentYTDLLogger(),
         "socket_timeout": 18,
-        "http_headers": BROWSER_HEADERS
+        "http_headers": BROWSER_HEADERS,
     }
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -535,9 +534,9 @@ def download_instagram_reel_all_routes(clean_url, out_path):
 
 def pick_random_reel_for_account(account_key, master_catalog, posted_history, downloaded_cache, dead_shortcodes, used_in_wave):
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    # Never repost the same reel on the same account
     eligible = [
-        item for item in master_catalog
+        item
+        for item in master_catalog
         if item[0] not in dead_shortcodes and f"{account_key}:{item[0]}" not in posted_history
     ]
     if not eligible:
@@ -589,7 +588,7 @@ def get_connected_instagram_accounts(tokens):
             params = {
                 "fields": "id,name,access_token,instagram_business_account{id,username}",
                 "limit": 100,
-                "access_token": token
+                "access_token": token,
             }
             response = requests.get(url, params=params, timeout=(10, 20)).json()
             if "error" in response:
@@ -610,7 +609,7 @@ def get_connected_instagram_accounts(tokens):
                         "page_token": page.get("access_token", token),
                         "ig_user_id": ig_id,
                         "ig_username": ig_user,
-                        "token": token
+                        "token": token,
                     })
         except Exception as e:
             log(f"[TOKEN ERR] {e}")
@@ -618,14 +617,13 @@ def get_connected_instagram_accounts(tokens):
     return accounts
 
 # ==========================================
-# 5. ARC FFMPEG PIPELINE (4K/HD, 1ST INTACT, SHUFFLED CUTS, 2x0.5s LOGO, AUDIO BED + VO)
+# 5. ARC FFMPEG PIPELINE
 # ==========================================
 def probe_dur(p):
     try:
         r = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", p],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", p],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15,
         )
         return float(r.stdout.decode().strip())
     except Exception:
@@ -634,9 +632,8 @@ def probe_dur(p):
 def probe_aud(p):
     try:
         r = subprocess.run(
-            ["ffprobe", "-v", "error", "-select_streams", "a",
-             "-show_entries", "stream=codec_type", "-of", "csv=p=0", p],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15
+            ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", p],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15,
         )
         return bool(r.stdout.decode().strip())
     except Exception:
@@ -661,16 +658,14 @@ def get_font():
     return "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 
 def detect_shots(src, thresh=0.32):
-    """Detects scene cuts via FFmpeg and returns sliceable (filepath, start, duration) tuples."""
     tot = probe_dur(src)
     if tot <= 1.2:
         return []
     cuts = [0.0]
     try:
         r = subprocess.run(
-            ["ffmpeg", "-nostdin", "-hide_banner", "-i", src,
-             "-vf", f"select='gt(scene,{thresh})',showinfo", "-f", "null", "-"],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45
+            ["ffmpeg", "-nostdin", "-hide_banner", "-i", src, "-vf", f"select='gt(scene,{thresh})',showinfo", "-f", "null", "-"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45,
         )
         for m in re.finditer(r"pts_time:([0-9]+\.?[0-9]*)", r.stderr.decode(errors="ignore")):
             t = float(m.group(1))
@@ -701,7 +696,6 @@ def detect_shots(src, thresh=0.32):
     return shots
 
 def build_seq(primary_fp, clips, bank, target_main):
-    """Keeps 1st clip intact, slices & shuffles remaining clips, inserts two 0.5s ARC logo flashes."""
     f_shots = bank.get(primary_fp) or []
     first_st, first_d = (
         (f_shots[0][1], f_shots[0][2])
@@ -712,7 +706,9 @@ def build_seq(primary_fp, clips, bank, target_main):
     other_fps = [c[0] for c in clips if c[0] != primary_fp]
     mix_fps = [primary_fp] + random.sample(other_fps, min(len(other_fps), 2))
     rem = [
-        s for p in mix_fps for s in (bank.get(p) or [])
+        s
+        for p in mix_fps
+        for s in (bank.get(p) or [])
         if not (p == primary_fp and s[1] < first_st + first_d)
     ]
     if not rem:
@@ -740,7 +736,6 @@ def build_seq(primary_fp, clips, bank, target_main):
     return items, primary_fp, first_st
 
 def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
-    """Full FFmpeg pipeline: 1st clip intact, shuffled cuts, 2x 0.5s logo flashes, 4K/HD grade, audio bed + AI VO CTA end card."""
     if clips is None:
         clips = [(primary_fp, "single", False)]
     if bank is None:
@@ -754,18 +749,14 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
 
     cta = random.choice(ONE_LINERS)
     vo = f"vo_{tag}_{random.randint(100, 999)}.mp3"
-    voices = [
-        "en-US-AndrewMultilingualNeural",
-        "en-US-BrianMultilingualNeural",
-        "en-US-ChristopherNeural",
-    ]
+    voices = ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-ChristopherNeural"]
     random.shuffle(voices)
     vo_ok = False
     for voice in voices:
         try:
             subprocess.run(
                 ["edge-tts", "--voice", voice, "--rate=-2%", "--pitch=-4Hz", "--text", cta, "--write-media", vo],
-                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=True
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=True,
             )
             if os.path.exists(vo) and os.path.getsize(vo) > 1000:
                 vo_ok = True
@@ -791,13 +782,13 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
         (
             2160, 3840, 2224, 3954, 78, 660, 520, 54, 86, 210,
             "54:90", "98", "-230", "(h/2)+250", "(h/2)-250", "(h/2)+110",
-            "17", "veryfast", "5.1", 28, 48
+            "17", "veryfast", "5.1", 28, 48,
         )
-        if ENABLE_4K else
-        (
+        if ENABLE_4K
+        else (
             1080, 1920, 1112, 1977, 39, 330, 260, 27, 44, 110,
             "27:45", "49", "-115", "(h/2)+125", "(h/2)-125", "(h/2)+55",
-            "18", "faster", "4.2", 14, 24
+            "18", "faster", "4.2", 14, 24,
         )
     )
 
@@ -828,11 +819,7 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
 
     n_flashes = sum(1 for it in items if it[0] == "logo")
     if logo_ok:
-        splits.append(
-            f"[{logo_i}:v]split={2 + n_flashes}[l1][l2]"
-            + "".join(f"[lf{j}]" for j in range(n_flashes))
-            + ";"
-        )
+        splits.append(f"[{logo_i}:v]split={2 + n_flashes}[l1][l2]" + "".join(f"[lf{j}]" for j in range(n_flashes)) + ";")
 
     for k, (kind, src, st, dur) in enumerate(items):
         if kind == "logo" and logo_ok:
@@ -901,7 +888,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
             + "[mv][ev]concat=n=2:v=1:a=0[vout];"
         )
 
-    # Continuous original audio (95% main, ducked to 22% during AI end-card VO)
     aud_i = next((i for i, s in enumerate(usrcs) if probe_aud(s)), -1)
     ast = first_st if aud_i == 0 else 0.0
     if aud_i >= 0:
@@ -917,7 +903,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
             f"aformat=sample_fmts=fltp:channel_layouts=stereo[oa];"
         )
 
-    # Low-volume extra background track or synthesized harmonic bed for audio fingerprint shift
     if bed_ok:
         ea = (
             f"[{bed_i}:a]atrim=start=0:duration={tot_d},asetpts=PTS-STARTPTS,"
@@ -937,7 +922,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
             f"s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[ea];"
         )
 
-    # Mix original audio + low-volume bed + end-card AI voiceover
     af = (
         oa
         + ea
@@ -965,9 +949,7 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
     )
 
     try:
-        res = subprocess.run(
-            cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300
-        )
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
         if res.returncode != 0 or not os.path.exists(out_mp4):
             raise Exception(res.stderr.decode(errors="ignore"))
         log(f"[RENDER] {ow}x{oh} | {tot_d}s | 1st intact + {len(items) - 3} shuffled + 2x0.5s ARC | '{cta}'")
@@ -1026,7 +1008,7 @@ def publish_reel_to_instagram(ig_user_id, video_url, caption, token):
         "caption": caption,
         "share_to_feed": "true",
         "thumb_offset": str(random.randint(1500, 3500)),
-        "access_token": token
+        "access_token": token,
     }
     res = requests.post(container_url, data=payload, timeout=(10, 30)).json()
     if "id" not in res:
@@ -1086,7 +1068,7 @@ def publish_short_to_youtube(file_path, title, description, refresh_token):
     log(f"[YT OK] Video ID: {up.json().get('id')}")
 
 # ==========================================
-# 7. MAIN EXECUTION (SUB-2-MIN PACING, RANDOM ACCOUNTS & UNIQUE REELS)
+# 7. MAIN EXECUTION
 # ==========================================
 def main():
     wave_start_ts = time.time()
@@ -1211,3 +1193,4 @@ if __name__ == "__main__":
     except Exception as fatal_err:
         log(f"[GLOBAL OVERFLOW] Exception caught: {fatal_err}")
         sys.exit(0)
+# END_ARC_ENGINE
