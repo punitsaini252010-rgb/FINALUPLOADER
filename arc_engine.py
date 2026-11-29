@@ -18,8 +18,10 @@ def log(msg):
 class SilentYTDLLogger:
     def debug(self, msg):
         pass
+
     def warning(self, msg):
         pass
+
     def error(self, msg):
         pass
 
@@ -41,20 +43,18 @@ def ensure_edge_tts_installed():
             log(f"[OVERFLOW] edge-tts install skipped: {e}")
 
 # ==========================================
-# 1. CORE CONFIGURATION & FLEET RULES
+# 1. CONFIGURATION & FLEET RULES
 # ==========================================
 META_TOKENS = [
     t.strip()
     for t in [os.getenv("META_TOKEN_1"), os.getenv("META_TOKEN_2"), os.getenv("META_TOKEN_3")]
     if t and t.strip()
 ]
-
 YT_ID = (os.getenv("YT_CLIENT_ID") or "").strip()
 YT_SEC = (os.getenv("YT_CLIENT_SECRET") or "").strip()
 YT_TOKS = [t.strip() for t in re.split(r"[\n,]+", os.getenv("YT_REFRESH_TOKENS") or "") if t.strip()]
 
 GRAPH_API_VERSION = "v26.0"
-
 LOGO = "arc_logo.png"
 FONT = "Cinzel-Bold.ttf"
 EXTRA_BED = "bg_bed.mp3"
@@ -68,8 +68,7 @@ ASSETS_DIR = "assets"
 
 GREEN = {
     "arcbloodline2", "arcbloodline3", "arcbloodline4", "arcbloodline9",
-    "arcbloodline19", "arcbloodline20", "arcbloodline23", "arcbloodline25",
-    "arcbloodline26",
+    "arcbloodline19", "arcbloodline20", "arcbloodline23", "arcbloodline25", "arcbloodline26",
 }
 FLAGGED = {f"arcbloodline{i}" for i in range(1, 27)} - GREEN
 
@@ -80,7 +79,6 @@ DEFAULT_TARGET_IG_ACCOUNTS = [
     "https://www.instagram.com/luxurclassy?dmpr=MWNnYnVsbGUxcGpjaw==",
     "https://www.instagram.com/leornabs?gwpx=cHUwejFhYWNqeTVx",
 ]
-
 _ENV_SOURCES = [u.strip() for u in re.split(r"[\n,]+", os.getenv("IG_SOURCE_ACCOUNTS") or "") if u.strip()]
 TARGET_IG_ACCOUNTS_TO_SCRAPE = _ENV_SOURCES if _ENV_SOURCES else DEFAULT_TARGET_IG_ACCOUNTS
 
@@ -89,13 +87,11 @@ USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3 Safari/605.1.15",
 ]
-
 BROWSER_HEADERS = {
     "User-Agent": USER_AGENTS[0],
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }
-
 BOT_EMBED_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
     "Accept": "*/*",
@@ -115,7 +111,6 @@ ONE_LINERS = [
     "Step inside ARC today.",
     "Leave average behind. Enter ARC.",
 ]
-
 BODIES = [
     "Most men spend years watching while a few quietly build leverage.\n\nEverything you need to leave the average lane is mapped out inside ARC.",
     "Nobody hands you freedom. Build an independent system now or trade your hours forever.\n\nARC is built for men who execute in silence.",
@@ -123,20 +118,17 @@ BODIES = [
     "A fixed paycheck caps your life before you even begin. Ownership buys your time back.\n\nSee what is waiting inside ARC.",
     "Discipline creates leverage. Leverage creates freedom.\n\nDoors inside ARC do not stay open forever.",
 ]
-
 CTAS = [
     "Link in bio to enter ARC.",
     "Comment \"ARC\" or tap the bio link.",
     "Step inside ARC through the link in bio.",
     "Bio link is live. Enter ARC.",
 ]
-
 TAGS = [
     "#wealthmindset", "#oldmoney", "#digitalbusiness", "#financialfreedom",
     "#entrepreneurship", "#onlineincome", "#successmindset", "#businessowner",
     "#selfimprovement", "#wealthbuilding", "#darkluxury", "#mindset",
 ]
-
 TITLES = [
     "Build in Silence. Enter ARC. #Shorts",
     "Stop Watching. Start Building. #Shorts",
@@ -149,7 +141,7 @@ def build_caption(i):
     return f"{random.choice(BODIES)}\n\n{CTAS[i % len(CTAS)]}\n\n{' '.join(random.sample(TAGS, k=random.randint(2, 4)))}"
 
 # ==========================================
-# 3. 5-LAYER AUTONOMOUS REEL HARVESTER (UNMODIFIED)
+# 3. 5-LAYER AUTONOMOUS REEL HARVESTER
 # ==========================================
 def unescape_ig_payload(raw_text):
     if not raw_text:
@@ -216,10 +208,7 @@ def append_to_set_file(filepath, identifier, memory_set):
 
 def get_media_duration(input_path):
     try:
-        cmd = [
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=noprint_wrappers=1:nokey=1", input_path,
-        ]
+        cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", input_path]
         res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
         return float(res.stdout.decode("utf-8").strip())
     except Exception:
@@ -468,7 +457,8 @@ def try_route_bot_proxies(shortcode, out_path):
     try:
         vx_api = f"https://api.vxinstagram.com/reel/{shortcode}"
         r = requests.get(vx_api, headers=BOT_EMBED_HEADERS, timeout=15)
-        if r.status_code == 200 and r.text.strip().startswith("{"):for m in r.json().get("media_extended") or []:
+        if r.status_code == 200 and r.text.strip().startswith("{"):
+            for m in r.json().get("media_extended") or []:
                 if m.get("type") in ("video", "reel", None) and save_and_verify_stream(m.get("url", ""), out_path):
                     return True
     except Exception:
@@ -535,8 +525,7 @@ def download_instagram_reel_all_routes(clean_url, out_path):
 def pick_random_reel_for_account(account_key, master_catalog, posted_history, downloaded_cache, dead_shortcodes, used_in_wave):
     os.makedirs(ASSETS_DIR, exist_ok=True)
     eligible = [
-        item
-        for item in master_catalog
+        item for item in master_catalog
         if item[0] not in dead_shortcodes and f"{account_key}:{item[0]}" not in posted_history
     ]
     if not eligible:
@@ -569,7 +558,7 @@ def pick_random_reel_for_account(account_key, master_catalog, posted_history, do
     return None, None
 
 # ==========================================
-# 4. GRAPH API ACCOUNT DISCOVERY & GREEN/FLAGGED FILTER
+# 4. GRAPH API ACCOUNT DISCOVERY
 # ==========================================
 def allowed_ig(username, page_name):
     u = (username or "").strip().lower()
@@ -697,20 +686,10 @@ def detect_shots(src, thresh=0.32):
 
 def build_seq(primary_fp, clips, bank, target_main):
     f_shots = bank.get(primary_fp) or []
-    first_st, first_d = (
-        (f_shots[0][1], f_shots[0][2])
-        if f_shots
-        else (0.0, min(2.2, max(1.2, probe_dur(primary_fp) * 0.3)))
-    )
-
+    first_st, first_d = (f_shots[0][1], f_shots[0][2]) if f_shots else (0.0, min(2.2, max(1.2, probe_dur(primary_fp) * 0.3)))
     other_fps = [c[0] for c in clips if c[0] != primary_fp]
     mix_fps = [primary_fp] + random.sample(other_fps, min(len(other_fps), 2))
-    rem = [
-        s
-        for p in mix_fps
-        for s in (bank.get(p) or [])
-        if not (p == primary_fp and s[1] < first_st + first_d)
-    ]
+    rem = [s for p in mix_fps for s in (bank.get(p) or []) if not (p == primary_fp and s[1] < first_st + first_d)]
     if not rem:
         rem = [(p, 0.1, 1.3) for p in mix_fps]
     random.shuffle(rem)
@@ -775,21 +754,10 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
     logo_ok = os.path.exists(LOGO) and os.path.getsize(LOGO) > 500
     bed_ok = os.path.exists(EXTRA_BED) and os.path.getsize(EXTRA_BED) > 5000
 
-    (
-        ow, oh, pw, ph, mpx, bpx, fpx, tpx, cpx, epx,
-        lxy, ty, edy, cy, eay, ecy, crf, pre, lvl, dx, dy
-    ) = (
-        (
-            2160, 3840, 2224, 3954, 78, 660, 520, 54, 86, 210,
-            "54:90", "98", "-230", "(h/2)+250", "(h/2)-250", "(h/2)+110",
-            "17", "veryfast", "5.1", 28, 48,
-        )
+    ow, oh, pw, ph, mpx, bpx, fpx, tpx, cpx, epx, lxy, ty, edy, cy, eay, ecy, crf, pre, lvl, dx, dy = (
+        (2160, 3840, 2224, 3954, 78, 660, 520, 54, 86, 210, "54:90", "98", "-230", "(h/2)+250", "(h/2)-250", "(h/2)+110", "17", "veryfast", "5.1", 28, 48)
         if ENABLE_4K
-        else (
-            1080, 1920, 1112, 1977, 39, 330, 260, 27, 44, 110,
-            "27:45", "49", "-115", "(h/2)+125", "(h/2)-125", "(h/2)+55",
-            "18", "faster", "4.2", 14, 24,
-        )
+        else (1080, 1920, 1112, 1977, 39, 330, 260, 27, 44, 110, "27:45", "49", "-115", "(h/2)+125", "(h/2)-125", "(h/2)+55", "18", "faster", "4.2", 14, 24)
     )
 
     con = round(random.uniform(1.03, 1.07), 3)
@@ -812,7 +780,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
     for it in items:
         if it[0] == "clip":
             counts[s2i[it[1]]] = counts.get(s2i[it[1]], 0) + 1
-
     for i, c in counts.items():
         if c > 1:
             splits.append(f"[{i}:v]split={c}" + "".join(f"[s{i}_{j}]" for j in range(c)) + ";")
@@ -840,7 +807,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
             u = used.get(idx, 0)
             used[idx] = u + 1
             pin = f"[s{idx}_{u}]" if counts[idx] > 1 else f"[{idx}:v]"
-
             if k == 0:
                 crop = f"crop={ow}:{oh}:{(pw - ow) // 2}:{(ph - oh) // 2}"
             else:
@@ -849,7 +815,6 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
                 vx = random.choice([-1, 1]) * round(random.uniform(0.8, 2.0), 2)
                 vy = random.choice([-1, 1]) * round(random.uniform(1.0, 3.0), 2)
                 crop = f"crop={ow}:{oh}:x='clip({x0}+{vx}*t,0,iw-{ow})':y='clip({y0}+{vy}*t,0,ih-{oh})':exact=1"
-
             segs.append(
                 f"{pin}trim=start={st}:duration={dur},setpts=PTS-STARTPTS,"
                 f"scale={pw}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,"
@@ -898,17 +863,13 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
             f"apad=whole_dur={tot_d},atrim=0:{tot_d}[oa];"
         )
     else:
-        oa = (
-            f"aevalsrc=0.04*sin(2*PI*55*t)+0.02*sin(2*PI*82.4*t):s=48000:d={tot_d},"
-            f"aformat=sample_fmts=fltp:channel_layouts=stereo[oa];"
-        )
+        oa = f"aevalsrc=0.04*sin(2*PI*55*t)+0.02*sin(2*PI*82.4*t):s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[oa];"
 
     if bed_ok:
         ea = (
             f"[{bed_i}:a]atrim=start=0:duration={tot_d},asetpts=PTS-STARTPTS,"
             f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-            f"volume={round(random.uniform(0.025, 0.045), 4)},"
-            f"apad=whole_dur={tot_d},atrim=0:{tot_d}[ea];"
+            f"volume={round(random.uniform(0.025, 0.045), 4)},apad=whole_dur={tot_d},atrim=0:{tot_d}[ea];"
         )
     else:
         f1 = round(random.uniform(44.0, 66.0), 1)
@@ -917,36 +878,28 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
         sv1 = round(random.uniform(0.010, 0.013), 4)
         sv2 = round(random.uniform(0.006, 0.009), 4)
         sv3 = round(random.uniform(0.004, 0.006), 4)
-        ea = (
-            f"aevalsrc={sv1}*sin(2*PI*{f1}*t)+{sv2}*sin(2*PI*{f2}*t)+{sv3}*sin(2*PI*{f3}*t):"
-            f"s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[ea];"
-        )
+        ea = f"aevalsrc={sv1}*sin(2*PI*{f1}*t)+{sv2}*sin(2*PI*{f2}*t)+{sv3}*sin(2*PI*{f3}*t):s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[ea];"
 
     af = (
         oa
         + ea
         + f"[{vo_i}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-        + f"volume=1.65,adelay={int(main_d * 1000)}|{int(main_d * 1000)},"
-        + f"apad=whole_dur={tot_d},atrim=0:{tot_d}[va];"
+        + f"volume=1.65,adelay={int(main_d * 1000)}|{int(main_d * 1000)},apad=whole_dur={tot_d},atrim=0:{tot_d}[va];"
         + "[oa][ea][va]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
         + f"alimiter=limit=0.95,afade=t=out:st={round(tot_d - 0.25, 2)}:d=0.25[aout]"
     )
 
-    cmd = (
-        ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
-        + inputs
-        + [
-            "-filter_complex", vf + af,
-            "-map", "[vout]", "-map", "[aout]",
-            "-t", str(tot_d),
-            "-c:v", "libx264", "-profile:v", "high", "-level:v", lvl,
-            "-crf", crf, "-maxrate", "22M", "-bufsize", "44M",
-            "-preset", pre, "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-            "-map_metadata", "-1", "-metadata", f"creation_time={ts}",
-            out_mp4,
-        ]
-    )
+    cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"] + inputs + [
+        "-filter_complex", vf + af,
+        "-map", "[vout]", "-map", "[aout]",
+        "-t", str(tot_d),
+        "-c:v", "libx264", "-profile:v", "high", "-level:v", lvl,
+        "-crf", crf, "-maxrate", "22M", "-bufsize", "44M",
+        "-preset", pre, "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-map_metadata", "-1", "-metadata", f"creation_time={ts}",
+        out_mp4,
+    ]
 
     try:
         res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
@@ -962,7 +915,7 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
                 pass
 
 # ==========================================
-# 6. 5-HOST RELAY UPLOAD + IG REELS & YT SHORTS PUBLISHING
+# 6. RELAY UPLOAD & IG / YT PUBLISHING
 # ==========================================
 def upload_for_meta_download(file_path):
     headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "Accept-Language": "en-US,en;q=0.9"}
@@ -1048,10 +1001,7 @@ def publish_short_to_youtube(file_path, title, description, refresh_token):
         raise Exception(f"YT OAuth failed: {tok_res}")
     init = requests.post(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
-        headers={
-            "Authorization": f"Bearer {access_token}",
-            "Content-Type": "application/json; charset=UTF-8",
-        },
+        headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json; charset=UTF-8"},
         data=json.dumps({
             "snippet": {"title": title[:95], "description": description, "categoryId": "22"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
@@ -1106,12 +1056,7 @@ def main():
             posted_this_node = False
             try:
                 chosen_id, source_video = pick_random_reel_for_account(
-                    ig_uid,
-                    master_catalog,
-                    posted_history,
-                    downloaded_cache,
-                    dead_shortcodes,
-                    used_in_wave,
+                    ig_uid, master_catalog, posted_history, downloaded_cache, dead_shortcodes, used_in_wave
                 )
                 if not source_video or not os.path.exists(source_video):
                     log(f"[OVERFLOW] No unposted Reel available for {label}, moving to next account...")
@@ -1147,12 +1092,7 @@ def main():
                 posted_this_node = False
                 try:
                     chosen_id, source_video = pick_random_reel_for_account(
-                        yt_key,
-                        master_catalog,
-                        posted_history,
-                        downloaded_cache,
-                        dead_shortcodes,
-                        used_in_wave,
+                        yt_key, master_catalog, posted_history, downloaded_cache, dead_shortcodes, used_in_wave
                     )
                     if not source_video or not os.path.exists(source_video):
                         log(f"[OVERFLOW] No unposted Reel available for YT [{index + 1}], moving on...")
