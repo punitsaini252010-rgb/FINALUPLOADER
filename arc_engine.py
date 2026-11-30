@@ -70,7 +70,7 @@ GREEN = {
     "arcbloodline2", "arcbloodline3", "arcbloodline4", "arcbloodline9",
     "arcbloodline19", "arcbloodline20", "arcbloodline23", "arcbloodline25", "arcbloodline26",
 }
-FLAGGED = {f"arcbloodline{i}" for i in range(1, 27)} - GREEN
+FLAGGED = set()
 
 DEFAULT_TARGET_IG_ACCOUNTS = [
     "https://www.instagram.com/heriitageborn?bqrl=MWdybGdiZnp6NDJqbw==",
