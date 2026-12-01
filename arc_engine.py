@@ -608,6 +608,37 @@ def get_connected_instagram_accounts(tokens):
 # ==========================================
 # 5. ARC FFMPEG PIPELINE
 # ==========================================
+ARC_HOOKS = [
+    ("POV - YOU JOINED ARC", "AND ACTUALLY DID THE WORK"),
+    ("LIFE AFTER YOU STOP WATCHING", "AND STEP INSIDE ARC"),
+    ("ARC IS THE ONLY DOOR", "TO THIS LIFESTYLE"),
+    ("WHAT 90 DAYS INSIDE ARC", "DOES TO A MAN"),
+    ("MOST SCROLL PAST THIS LIFE", "ARC MEMBERS BUILD IT"),
+    ("POV - YOU LOCKED IN", "INSIDE ARC FOR 6 MONTHS"),
+    ("DIFFERENT ROOM. NEW RULES.", "LIFE INSIDE ARC"),
+    ("POV - YOU CHOSE ARC", "OVER ANOTHER WASTED YEAR"),
+]
+
+ARC_END_CTAS = [
+    (("STOP WATCHING.", "START BUILDING."), "Stop watching. Start building. Tap the link in bio.", "TAP THE LINK IN BIO"),
+    (("AVERAGE IS A CHOICE.", "ENTER ARC."), "Average is a choice. Enter ARC. Link in bio.", "TAP THE LINK IN BIO"),
+    (("THE DOOR IS OPEN.", "MOST WILL NEVER WALK IN."), "The door is open. Most will never walk in. Link in bio.", "TAP THE LINK IN BIO"),
+    (("BUILD REAL LEVERAGE.", "OWN YOUR FREEDOM."), "Build real leverage. Own your freedom. Tap the link in bio.", "TAP THE LINK IN BIO"),
+    (("YOUR CIRCLE DECIDES", "YOUR ENTIRE FUTURE."), "Your circle decides your entire future. Enter ARC. Link in bio.", "TAP THE LINK IN BIO"),
+    (("DISCIPLINE PAYS.", "EXCUSES NEVER DO."), "Discipline pays. Excuses never do. Tap the link in bio.", "TAP THE LINK IN BIO"),
+    (("LEAVE THE 9 TO 5.", "JOIN THE OPERATORS."), "Leave the nine to five. Join the operators. Link in bio.", "TAP THE LINK IN BIO"),
+    (("NO MORE WAITING.", "STEP INSIDE ARC."), "No more waiting. Step inside ARC. Tap the link in bio.", "TAP THE LINK IN BIO"),
+]
+
+def esc_dt(text):
+    return (
+        text.replace("\\", "")
+        .replace("'", "")
+        .replace(":", " -")
+        .replace(",", "")
+        .replace("%", "")
+    )
+
 def probe_dur(p):
     try:
         r = subprocess.run(
@@ -646,7 +677,7 @@ def get_font():
             pass
     return "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 
-def detect_shots(src, thresh=0.32):
+def detect_shots(src, thresh=0.30):
     tot = probe_dur(src)
     if tot <= 1.2:
         return []
@@ -666,75 +697,101 @@ def detect_shots(src, thresh=0.32):
 
     shots = []
     for i in range(len(cuts) - 1):
-        s, e = round(cuts[i] + 0.06, 2), round(cuts[i + 1] - 0.06, 2)
+        s = 0.0 if i == 0 else round(cuts[i] + 0.05, 2)
+        e = round(cuts[i + 1] - 0.05, 2)
         d = round(e - s, 2)
-        if d >= 0.7:
-            if d > 2.3 and i > 0:
-                seg = round(random.uniform(1.1, 1.9), 2)
-                shots.append((src, round(s + random.uniform(0.0, d - seg), 2), seg))
-            else:
-                shots.append((src, s, min(d, 2.8) if i == 0 else d))
+        if d >= 0.65:
+            shots.append((src, s, d))
 
     if len(shots) < 2:
-        shots, pos = [], 0.05
-        while pos + 0.95 < tot - 0.1:
-            seg = round(min(random.uniform(1.1, 1.9), tot - 0.1 - pos), 2)
-            if seg >= 0.8:
+        shots, pos = [], 0.0
+        while pos + 0.9 < tot - 0.1:
+            seg = round(min(random.uniform(1.0, 1.5), tot - 0.1 - pos), 2)
+            if seg >= 0.75:
                 shots.append((src, round(pos, 2), seg))
             pos += seg
     return shots
 
-def build_seq(primary_fp, clips, bank, target_main):
+def build_seq(primary_fp, clips, bank, target_main=8.0):
+    tot = max(2.0, probe_dur(primary_fp))
     f_shots = bank.get(primary_fp) or []
-    first_st, first_d = (f_shots[0][1], f_shots[0][2]) if f_shots else (0.0, min(2.2, max(1.2, probe_dur(primary_fp) * 0.3)))
-    other_fps = [c[0] for c in clips if c[0] != primary_fp]
-    mix_fps = [primary_fp] + random.sample(other_fps, min(len(other_fps), 2))
-    rem = [s for p in mix_fps for s in (bank.get(p) or []) if not (p == primary_fp and s[1] < first_st + first_d)]
-    if not rem:
-        rem = [(p, 0.1, 1.3) for p in mix_fps]
-    random.shuffle(rem)
 
-    budget = max(2.5, round(target_main - first_d - 1.0, 2))
-    cuts, acc = [], 0.0
-    while acc < budget and len(cuts) < 8:
-        for s in rem:
-            if acc >= budget or len(cuts) >= 8:
-                break
-            d = s[2] if (budget - acc) >= s[2] else max(0.75, round(budget - acc, 2))
-            cuts.append((s[0], s[1], round(d, 2)))
-            acc = round(acc + d, 2)
-        random.shuffle(rem)
+    # Clip 1: exact opening clip from the source reel
+    first_st = 0.0
+    if f_shots:
+        first_d = round(min(2.2, max(1.35, f_shots[0][2])), 2)
+    else:
+        first_d = round(min(2.0, max(1.35, tot * 0.28)), 2)
 
-    g1 = max(1, len(cuts) // 3) if len(cuts) >= 3 else 1
-    g2 = max(g1 + 1, (2 * len(cuts)) // 3) if len(cuts) >= 3 else 2
+    # Every cut after Clip 1 collected and randomly shuffled
+    pool = [s for s in f_shots if s[1] >= first_d - 0.05]
+    if len(pool) < 6:
+        pos = first_d if tot > first_d + 1.5 else 0.35
+        while pos + 0.85 < tot - 0.08:
+            seg = round(min(random.uniform(0.95, 1.35), tot - 0.08 - pos), 2)
+            if seg >= 0.7:
+                pool.append((primary_fp, round(pos, 2), seg))
+            pos += seg
+    if not pool:
+        pool = [(primary_fp, round(min(first_d, max(0.0, tot - 1.1)), 2), 1.0)]
+    random.shuffle(pool)
 
-    items = [("clip", primary_fp, first_st, first_d)]
-    items += [("clip", *c) for c in cuts[:g1]] + [("logo", None, 0.0, 0.5)]
-    items += [("clip", *c) for c in cuts[g1:g2]] + [("logo", None, 0.0, 0.5)]
-    items += [("clip", *c) for c in cuts[g2:]]
+    # Exact 8.0s main reel = Clip 1 + Clips 2,3,4 + Clip 5 (0.5s zoomed ARC logo) + Clips 6,7
+    rem_budget = round(target_main - first_d - 0.5, 2)
+    pre_budget = round(rem_budget * 0.60, 2)
+    post_budget = round(rem_budget - pre_budget, 2)
+
+    d2 = round(pre_budget / 3, 2)
+    d3 = round(pre_budget / 3, 2)
+    d4 = round(pre_budget - d2 - d3, 2)
+    d6 = round(post_budget / 2, 2)
+    d7 = round(post_budget - d6, 2)
+    slot_durs = [d2, d3, d4, d6, d7]
+
+    picked = []
+    for i, dur in enumerate(slot_durs):
+        _, st, _ = pool[i % len(pool)]
+        if tot > dur + 0.12:
+            st = round(max(0.0, min(st, tot - dur - 0.06)), 2)
+        else:
+            st = 0.0
+        picked.append((primary_fp, st, dur))
+
+    items = [
+        ("clip", primary_fp, first_st, first_d),
+        ("clip", *picked[0]),
+        ("clip", *picked[1]),
+        ("clip", *picked[2]),
+        ("logo", None, 0.0, 0.5),
+        ("clip", *picked[3]),
+        ("clip", *picked[4]),
+    ]
     return items, primary_fp, first_st
 
 def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
-    if clips is None:
-        clips = [(primary_fp, "single", False)]
     if bank is None:
-        bank = {c[0]: detect_shots(c[0]) for c in clips}
-    else:
-        for c in clips:
-            if c[0] not in bank:
-                bank[c[0]] = detect_shots(c[0])
+        bank = {}
+    if primary_fp not in bank:
+        bank[primary_fp] = detect_shots(primary_fp)
     if not font:
         font = get_font()
 
-    cta = random.choice(ONE_LINERS)
+    hook_lines = random.choice(ARC_HOOKS)
+    cta_lines, spoken_cta, bio_cta = random.choice(ARC_END_CTAS)
+
     vo = f"vo_{tag}_{random.randint(100, 999)}.mp3"
-    voices = ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-ChristopherNeural"]
+    voices = [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural",
+        "en-US-SteffanNeural",
+        "en-GB-RyanNeural",
+    ]
     random.shuffle(voices)
     vo_ok = False
     for voice in voices:
         try:
             subprocess.run(
-                ["edge-tts", "--voice", voice, "--rate=-2%", "--pitch=-4Hz", "--text", cta, "--write-media", vo],
+                ["edge-tts", "--voice", voice, "--rate=+3%", "--pitch=-5Hz", "--text", spoken_cta, "--write-media", vo],
                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=True,
             )
             if os.path.exists(vo) and os.path.getsize(vo) > 1000:
@@ -745,175 +802,181 @@ def render(primary_fp, out_mp4, clips=None, bank=None, font=None, tag="arc"):
     if not vo_ok:
         raise Exception("edge-tts voiceover generation failed across all voices")
 
-    end_d = round(max(2.0, min(3.8, probe_dur(vo) + 0.35)), 2)
-    target_main = round(max(7.5, random.uniform(10.5, 12.8) - end_d), 2)
-    items, first_src, first_st = build_seq(primary_fp, clips, bank, target_main)
-    main_d = round(sum(it[3] for it in items), 2)
-    tot_d = round(main_d + end_d, 2)
+    try:
+        main_d = 8.0
+        end_d = 3.0
+        tot_d = 11.0
+        items, _, _ = build_seq(primary_fp, clips, bank, target_main=main_d)
 
-    logo_ok = os.path.exists(LOGO) and os.path.getsize(LOGO) > 500
-    bed_ok = os.path.exists(EXTRA_BED) and os.path.getsize(EXTRA_BED) > 5000
+        logo_ok = os.path.exists(LOGO) and os.path.getsize(LOGO) > 500
+        has_src_aud = probe_aud(primary_fp)
+        bed_ok = (not has_src_aud) and os.path.exists(EXTRA_BED) and os.path.getsize(EXTRA_BED) > 5000
 
-    ow, oh, pw, ph, mpx, bpx, fpx, tpx, cpx, epx, lxy, ty, edy, cy, eay, ecy, crf, pre, lvl, dx, dy = (
-        (2160, 3840, 2224, 3954, 78, 660, 520, 54, 86, 210, "54:90", "98", "-230", "(h/2)+250", "(h/2)-250", "(h/2)+110", "17", "veryfast", "5.1", 28, 48)
-        if ENABLE_4K
-        else (1080, 1920, 1112, 1977, 39, 330, 260, 27, 44, 110, "27:45", "49", "-115", "(h/2)+125", "(h/2)-125", "(h/2)+55", "18", "faster", "4.2", 14, 24)
-    )
+        s = 2 if ENABLE_4K else 1
+        ow, oh = 1080 * s, 1920 * s
+        pw, ph = 1112 * s, 1978 * s
+        crf, pre, lvl = ("17", "veryfast", "5.1") if ENABLE_4K else ("18", "faster", "4.2")
+        dx, dy = 14 * s, 24 * s
 
-    con = round(random.uniform(1.03, 1.07), 3)
-    sat = round(random.uniform(1.03, 1.08), 3)
-    gam = round(random.uniform(0.96, 1.02), 3)
+        con = round(random.uniform(1.04, 1.08), 3)
+        sat = round(random.uniform(1.04, 1.09), 3)
+        gam = round(random.uniform(0.97, 1.02), 3)
 
-    usrcs = list(dict.fromkeys([first_src] + [it[1] for it in items if it[0] == "clip"]))
-    s2i = {s: i for i, s in enumerate(usrcs)}
+        inputs = ["-stream_loop", "-1", "-i", primary_fp, "-i", vo]
+        vo_i, nxt = 1, 2
+        if bed_ok:
+            inputs += ["-stream_loop", "-1", "-i", EXTRA_BED]
+            bed_i, nxt = nxt, nxt + 1
+        if logo_ok:
+            inputs += ["-i", LOGO]
+            logo_i = nxt
 
-    inputs = [x for s in usrcs for x in ("-stream_loop", "-1", "-i", s)] + ["-i", vo]
-    vo_i, nxt = len(usrcs), len(usrcs) + 1
-    if bed_ok:
-        inputs += ["-stream_loop", "-1", "-i", EXTRA_BED]
-        bed_i, nxt = nxt, nxt + 1
-    if logo_ok:
-        inputs += ["-i", LOGO]
-        logo_i = nxt
+        n_clips = sum(1 for it in items if it[0] == "clip")
+        splits = [f"[0:v]split={n_clips}" + "".join(f"[s{j}]" for j in range(n_clips)) + ";"]
+        if logo_ok:
+            splits.append(f"[{logo_i}:v]split=2[lf0][bl];")
 
-    counts, used, splits, segs, lcnt = {}, {}, [], [], 0
-    for it in items:
-        if it[0] == "clip":
-            counts[s2i[it[1]]] = counts.get(s2i[it[1]], 0) + 1
-    for i, c in counts.items():
-        if c > 1:
-            splits.append(f"[{i}:v]split={c}" + "".join(f"[s{i}_{j}]" for j in range(c)) + ";")
+        segs, u = [], 0
+        for k, (kind, _, st, dur) in enumerate(items):
+            if kind == "logo" and logo_ok:
+                fpx = 840 * s
+                segs.append(
+                    f"color=c=0x041B10:s={ow}x{oh}:d={dur}:r=30[lb{k}];"
+                    f"[lf0]scale={fpx}:{fpx}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba[lg{k}];"
+                    f"[lb{k}][lg{k}]overlay=(W-w)/2:(H-h)/2:eof_action=repeat,fps=30,setsar=1,format=yuv420p[v{k}];"
+                )
+            elif kind == "logo":
+                segs.append(
+                    f"color=c=0x041B10:s={ow}x{oh}:d={dur}:r=30,"
+                    f"drawtext=fontfile='{font}':text='A R C':fontcolor=0xF2CE6E:fontsize={210 * s}:"
+                    f"x=(w-text_w)/2:y=(h-text_h)/2,fps=30,setsar=1,format=yuv420p[v{k}];"
+                )
+            else:
+                pin = f"[s{u}]"
+                u += 1
+                if k == 0:
+                    crop = f"crop={ow}:{oh}:{(pw - ow) // 2}:{(ph - oh) // 2}"
+                else:
+                    x0 = random.randint(0, max(1, pw - ow - dx))
+                    y0 = random.randint(0, max(1, ph - oh - dy))
+                    vx = random.choice([-1, 1]) * round(random.uniform(0.8, 1.8), 2)
+                    vy = random.choice([-1, 1]) * round(random.uniform(1.0, 2.6), 2)
+                    crop = f"crop={ow}:{oh}:x='clip({x0}+{vx}*t,0,iw-{ow})':y='clip({y0}+{vy}*t,0,ih-{oh})':exact=1"
+                segs.append(
+                    f"{pin}trim=start={st}:duration={dur},setpts=PTS-STARTPTS,"
+                    f"scale={pw}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"{crop},unsharp=5:5:0.45:3:3:0.0,"
+                    f"eq=contrast={con}:saturation={sat}:gamma={gam}:brightness=0.005,"
+                    f"noise=alls=1.5:allf=t+u,fps=30,setsar=1,format=yuv420p[v{k}];"
+                )
 
-    n_flashes = sum(1 for it in items if it[0] == "logo")
-    if logo_ok:
-        splits.append(f"[{logo_i}:v]split={2 + n_flashes}[l1][l2]" + "".join(f"[lf{j}]" for j in range(n_flashes)) + ";")
-
-    for k, (kind, src, st, dur) in enumerate(items):
-        if kind == "logo" and logo_ok:
-            segs.append(
-                f"color=c=0x080808:s={ow}x{oh}:d={dur}:r=30[lb{k}];"
-                f"[lf{lcnt}]scale={fpx}:{fpx}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba[lg{k}];"
-                f"[lb{k}][lg{k}]overlay=(W-w)/2:(H-h)/2:eof_action=repeat,fps=30,setsar=1,format=yuv420p[v{k}];"
+        cat = "".join(f"[v{k}]" for k in range(len(items)))
+        mv_chain = (
+            f"{cat}concat=n={len(items)}:v=1:a=0,"
+            f"drawtext=fontfile='{font}':text='ARC':fontcolor=white@0.15:"
+            f"fontsize={28 * s}:x=(w-text_w)/2:y={135 * s}"
+        )
+        for idx_h, hline in enumerate(hook_lines):
+            hy = (430 + idx_h * 64) * s
+            mv_chain += (
+                f",drawtext=fontfile='{font}':text='{esc_dt(hline)}':"
+                f"fontcolor=0xF2CE6E:fontsize={44 * s}:"
+                f"borderw={3 * s}:bordercolor=0x070A08:"
+                f"shadowcolor=black@0.90:shadowx={3 * s}:shadowy={4 * s}:"
+                f"x=(w-text_w)/2:y={hy}:enable='between(t,0.10,3.00)'"
             )
-            lcnt += 1
-        elif kind == "logo":
-            segs.append(
-                f"color=c=0x080808:s={ow}x{oh}:d={dur}:r=30,"
-                f"drawtext=fontfile='{font}':text='A R C':fontcolor=0xFFD700:fontsize={epx}:"
-                f"x=(w-text_w)/2:y=(h-text_h)/2,fps=30,setsar=1,format=yuv420p[v{k}];"
+        mv_chain += ",format=yuv420p[mv];"
+
+        card_fx = (
+            f"drawbox=x={90 * s}:y={780 * s}:w={900 * s}:h={440 * s}:color=0x004225@0.94:t=fill,"
+            f"drawbox=x={90 * s}:y={780 * s}:w={900 * s}:h={440 * s}:color=0xD4AF37@0.95:t={4 * s},"
+            f"drawbox=x={390 * s}:y={1095 * s}:w={300 * s}:h={3 * s}:color=0xD4AF37@0.90:t=fill,"
+            f"drawbox=x={180 * s}:y={1285 * s}:w={720 * s}:h={104 * s}:color=0x004225@0.96:t=fill,"
+            f"drawbox=x={180 * s}:y={1285 * s}:w={720 * s}:h={104 * s}:color=0xF4D06F@0.95:t={4 * s},"
+            f"drawtext=fontfile='{font}':text='A R C':fontcolor=0xD4AF37@0.85:"
+            f"fontsize={26 * s}:x=(w-text_w)/2:y={820 * s},"
+            f"drawtext=fontfile='{font}':text='{esc_dt(cta_lines[0])}':fontcolor=0xF5D273:"
+            f"fontsize={46 * s}:shadowcolor=black@0.85:shadowx={2 * s}:shadowy={3 * s}:"
+            f"x=(w-text_w)/2:y={902 * s},"
+            f"drawtext=fontfile='{font}':text='{esc_dt(cta_lines[1])}':fontcolor=0xF5D273:"
+            f"fontsize={46 * s}:shadowcolor=black@0.85:shadowx={2 * s}:shadowy={3 * s}:"
+            f"x=(w-text_w)/2:y={980 * s},"
+            f"drawtext=fontfile='{font}':text='THE NEW STANDARD':fontcolor=0xDFC47B@0.85:"
+            f"fontsize={26 * s}:x=(w-text_w)/2:y={1135 * s},"
+            f"drawtext=fontfile='{font}':text='{esc_dt(bio_cta)}':fontcolor=0xF8DF8C:"
+            f"fontsize={36 * s}:shadowcolor=black@0.85:shadowx={2 * s}:shadowy={2 * s}:"
+            f"x=(w-text_w)/2:y={1320 * s}"
+        )
+
+        if logo_ok:
+            ev_chain = (
+                f"color=c=0x050C08:s={ow}x{oh}:d={end_d}:r=30[eb];"
+                f"[bl]scale={460 * s}:{460 * s}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba[bls];"
+                f"[eb][bls]overlay=(W-w)/2:{230 * s}:eof_action=repeat,{card_fx},fps=30,setsar=1,format=yuv420p[ev];"
             )
         else:
-            idx = s2i[src]
-            u = used.get(idx, 0)
-            used[idx] = u + 1
-            pin = f"[s{idx}_{u}]" if counts[idx] > 1 else f"[{idx}:v]"
-            if k == 0:
-                crop = f"crop={ow}:{oh}:{(pw - ow) // 2}:{(ph - oh) // 2}"
-            else:
-                x0 = random.randint(0, max(1, pw - ow - dx))
-                y0 = random.randint(0, max(1, ph - oh - dy))
-                vx = random.choice([-1, 1]) * round(random.uniform(0.8, 2.0), 2)
-                vy = random.choice([-1, 1]) * round(random.uniform(1.0, 3.0), 2)
-                crop = f"crop={ow}:{oh}:x='clip({x0}+{vx}*t,0,iw-{ow})':y='clip({y0}+{vy}*t,0,ih-{oh})':exact=1"
-            segs.append(
-                f"{pin}trim=start={st}:duration={dur},setpts=PTS-STARTPTS,"
-                f"scale={pw}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"{crop},unsharp=5:5:0.35:3:3:0.0,"
-                f"eq=contrast={con}:saturation={sat}:gamma={gam}:brightness=0.004,"
-                f"noise=alls=2:allf=t+u,fps=30,setsar=1,format=yuv420p[v{k}];"
+            ev_chain = (
+                f"color=c=0x050C08:s={ow}x{oh}:d={end_d}:r=30,"
+                f"drawtext=fontfile='{font}':text='A R C':fontcolor=0xF2CE6E:fontsize={120 * s}:"
+                f"shadowcolor=black@0.9:shadowx={3 * s}:shadowy={4 * s}:x=(w-text_w)/2:y={380 * s},"
+                f"{card_fx},fps=30,setsar=1,format=yuv420p[ev];"
             )
 
-    cat = "".join(f"[v{k}]" for k in range(len(items)))
-    csafe = cta.replace("'", "").replace(":", " -")
-    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(time.time()) - random.randint(600, 86400)))
+        vo_dur = probe_dur(vo)
+        vo_tempo = f"atempo={min(1.40, round(vo_dur / 2.70, 3))}," if vo_dur > 2.75 else ""
+        vo_delay_ms = int((main_d + 0.05) * 1000)
 
-    if logo_ok:
-        vf = (
-            "".join(splits + segs)
-            + f"{cat}concat=n={len(items)}:v=1:a=0[mb];"
-            + f"[l1]scale={mpx}:{mpx}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba,colorchannelmixer=aa=0.45[ml];"
-            + f"[l2]scale={bpx}:{bpx}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba[bl];"
-            + f"[mb][ml]overlay={lxy}:eof_action=repeat[mlo];"
-            + f"[mlo]drawtext=fontfile='{font}':text='ARC':fontcolor=white@0.22:fontsize={tpx}:x=(w-text_w)/2:y={ty},format=yuv420p[mv];"
-            + f"color=c=0x080808:s={ow}x{oh}:d={end_d}:r=30[eb];"
-            + f"[eb][bl]overlay=(W-w)/2:(H-h)/2{edy}:eof_action=repeat[elo];"
-            + f"[elo]drawtext=fontfile='{font}':text='{csafe}':fontcolor=0xFFD700:fontsize={cpx}:"
-            + f"x=(w-text_w)/2:y={cy}:shadowcolor=black:shadowx=2:shadowy=2,fps=30,setsar=1,format=yuv420p[ev];"
-            + "[mv][ev]concat=n=2:v=1:a=0[vout];"
+        if has_src_aud:
+            bg_af = (
+                f"[0:a]atrim=0:{tot_d},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                f"volume='if(lt(t,{main_d}),1.45,0.50)':eval=frame,alimiter=limit=0.95[bg];"
+            )
+        elif bed_ok:
+            bg_af = (
+                f"[{bed_i}:a]atrim=0:{tot_d},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                f"volume='if(lt(t,{main_d}),1.45,0.50)':eval=frame,alimiter=limit=0.95[bg];"
+            )
+        else:
+            bg_af = f"anullsrc=r=48000:cl=stereo,atrim=0:{tot_d},asetpts=PTS-STARTPTS[bg];"
+
+        vo_af = (
+            f"[{vo_i}:a]aresample=48000,aformat=channel_layouts=stereo,{vo_tempo}"
+            f"equalizer=f=130:t=q:w=1.0:g=2.5,volume=1.45,"
+            f"adelay={vo_delay_ms}|{vo_delay_ms},apad=whole_dur={tot_d}[va];"
         )
-    else:
-        vf = (
-            "".join(splits + segs)
-            + f"{cat}concat=n={len(items)}:v=1:a=0,"
-            + f"drawtext=fontfile='{font}':text='ARC':fontcolor=white@0.22:fontsize={tpx}:x=(w-text_w)/2:y={ty},format=yuv420p[mv];"
-            + f"color=c=0x080808:s={ow}x{oh}:d={end_d}:r=30,"
-            + f"drawtext=fontfile='{font}':text='A R C':fontcolor=0xFFD700:fontsize={epx}:x=(w-text_w)/2:y={eay},"
-            + f"drawtext=fontfile='{font}':text='{csafe}':fontcolor=white@0.95:fontsize={cpx}:x=(w-text_w)/2:y={ecy},"
-            + "fps=30,setsar=1,format=yuv420p[ev];"
-            + "[mv][ev]concat=n=2:v=1:a=0[vout];"
+        mix_af = (
+            f"[bg][va]amix=inputs=2:duration=first:dropout_transition=0,"
+            f"volume=1.75,alimiter=limit=0.96,afade=t=out:st={tot_d - 0.35}:d=0.35[aout]"
         )
 
-    aud_i = next((i for i, s in enumerate(usrcs) if probe_aud(s)), -1)
-    ast = first_st if aud_i == 0 else 0.0
-    if aud_i >= 0:
-        oa = (
-            f"[{aud_i}:a]atrim=start={ast}:duration={tot_d},asetpts=PTS-STARTPTS,"
-            f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-            f"volume='if(lt(t,{main_d}),0.95,0.22)':eval=frame,"
-            f"apad=whole_dur={tot_d},atrim=0:{tot_d}[oa];"
-        )
-    else:
-        oa = f"aevalsrc=0.04*sin(2*PI*55*t)+0.02*sin(2*PI*82.4*t):s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[oa];"
+        filter_complex = "".join(splits + segs) + mv_chain + ev_chain + f"[mv][ev]concat=n=2:v=1:a=0[vout];" + bg_af + vo_af + mix_af
+        ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(time.time()) - random.randint(600, 86400)))
 
-    if bed_ok:
-        ea = (
-            f"[{bed_i}:a]atrim=start=0:duration={tot_d},asetpts=PTS-STARTPTS,"
-            f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-            f"volume={round(random.uniform(0.025, 0.045), 4)},apad=whole_dur={tot_d},atrim=0:{tot_d}[ea];"
-        )
-    else:
-        f1 = round(random.uniform(44.0, 66.0), 1)
-        f2 = round(f1 * 1.5, 1)
-        f3 = round(random.uniform(118.0, 162.0), 1)
-        sv1 = round(random.uniform(0.010, 0.013), 4)
-        sv2 = round(random.uniform(0.006, 0.009), 4)
-        sv3 = round(random.uniform(0.004, 0.006), 4)
-        ea = f"aevalsrc={sv1}*sin(2*PI*{f1}*t)+{sv2}*sin(2*PI*{f2}*t)+{sv3}*sin(2*PI*{f3}*t):s=48000:d={tot_d},aformat=sample_fmts=fltp:channel_layouts=stereo[ea];"
-
-    af = (
-        oa
-        + ea
-        + f"[{vo_i}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-        + f"volume=1.65,adelay={int(main_d * 1000)}|{int(main_d * 1000)},apad=whole_dur={tot_d},atrim=0:{tot_d}[va];"
-        + "[oa][ea][va]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
-        + f"alimiter=limit=0.95,afade=t=out:st={round(tot_d - 0.25, 2)}:d=0.25[aout]"
-    )
-
-    cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"] + inputs + [
-        "-filter_complex", vf + af,
-        "-map", "[vout]", "-map", "[aout]",
-        "-t", str(tot_d),
-        "-c:v", "libx264", "-profile:v", "high", "-level:v", lvl,
-        "-crf", crf, "-maxrate", "22M", "-bufsize", "44M",
-        "-preset", pre, "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-map_metadata", "-1", "-metadata", f"creation_time={ts}",
-        out_mp4,
-    ]
-
-    try:
-        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
-        if res.returncode != 0 or not os.path.exists(out_mp4):
-            raise Exception(res.stderr.decode(errors="ignore"))
-        log(f"[RENDER] {ow}x{oh} | {tot_d}s | 1st intact + {len(items) - 3} shuffled + 2x0.5s ARC | '{cta}'")
-        return out_mp4
+        cmd = [
+            "ffmpeg", "-y", "-nostdin", "-hide_banner", "-loglevel", "error",
+            *inputs,
+            "-filter_complex", filter_complex,
+            "-map", "[vout]", "-map", "[aout]",
+            "-t", f"{tot_d:.2f}",
+            "-c:v", "libx264", "-preset", pre, "-crf", crf,
+            "-profile:v", "high", "-level", lvl,
+            "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-movflags", "+faststart",
+            "-metadata", f"creation_time={ts}",
+            out_mp4,
+        ]
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=240)
+        if res.returncode != 0 or not os.path.exists(out_mp4) or os.path.getsize(out_mp4) < 50000:
+            raise Exception(f"FFmpeg render failed: {res.stderr.decode(errors='ignore')[-400:]}")
     finally:
         if os.path.exists(vo):
             try:
                 os.remove(vo)
             except Exception:
                 pass
-
+                
+                
 # ==========================================
 # 6. RELAY UPLOAD & IG / YT PUBLISHING
 # ==========================================
