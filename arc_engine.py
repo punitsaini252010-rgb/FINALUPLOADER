@@ -1075,37 +1075,71 @@ def upload_for_meta_download(file_path):
         return res.text.strip()
     raise Exception("All 5 relay upload hosts timed out.")
 
-def publish_reel_to_instagram(ig_user_id, video_url, caption, token):
-    container_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
-    payload = {
-        "media_type": "REELS",
-        "video_url": video_url,
-        "caption": caption,
-        "share_to_feed": "true",
-        "thumb_offset": str(random.randint(1500, 3500)),
-        "access_token": token,
-    }
-    res = requests.post(container_url, data=payload, timeout=(10, 30)).json()
-    if "id" not in res:
-        raise Exception(f"Container failed: {res}")
-    creation_id = res["id"]
-    status_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{creation_id}"
-    time.sleep(20)
+def publish_ig_reel(ig_user_id, access_token, mp4_path, caption, api_ver="v21.0"):
+    base = f"https://graph.facebook.com/{api_ver}"
+
+    # 1. Create resumable Reels container
+    c_res = requests.post(
+        f"{base}/{ig_user_id}/media",
+        data={
+            "media_type": "REELS",
+            "upload_type": "resumable",
+            "caption": caption,
+            "share_to_feed": "true",
+            "access_token": access_token,
+        },
+        timeout=30,
+    ).json()
+    cid = c_res.get("id")
+    upload_uri = c_res.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{cid}"
+    if not cid:
+        raise Exception(f"Container create failed: {c_res}")
+
+    # 2. Push MP4 bytes directly to Meta (no third-party relay)
+    fsize = os.path.getsize(mp4_path)
+    with open(mp4_path, "rb") as f:
+        u_res = requests.post(
+            upload_uri,
+            headers={
+                "Authorization": f"OAuth {access_token}",
+                "Content-Type": "application/octet-stream",
+                "offset": "0",
+                "file_size": str(fsize),
+            },
+            data=f,
+            timeout=90,
+        ).json()
+    if not u_res.get("success"):
+        raise Exception(f"Meta binary upload failed: {u_res}")
+
+    # 3. Poll status (max 90s instead of 4 mins, prints real error reason)
+    last_st = {}
     for _ in range(18):
-        status_res = requests.get(status_url, params={"fields": "status_code,status", "access_token": token}, timeout=(10, 20)).json()
-        status_code = status_res.get("status_code")
-        if status_code == "FINISHED":
+        time.sleep(5)
+        st = requests.get(
+            f"{base}/{cid}",
+            params={"fields": "id,status,status_code,video_status", "access_token": access_token},
+            timeout=20,
+        ).json()
+        last_st = st
+        code = st.get("status_code")
+        if code == "FINISHED":
             break
-        elif status_code in ("ERROR", "EXPIRED"):
-            raise Exception(f"Meta rejected video: {status_res}")
-        time.sleep(10)
+        if code in ("ERROR", "EXPIRED"):
+            raise Exception(f"Meta rejected video: {st}")
     else:
-        raise Exception("Meta video processing timed out.")
-    publish_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media_publish"
-    publish_res = requests.post(publish_url, data={"creation_id": creation_id, "access_token": token}, timeout=(10, 30)).json()
-    if "id" not in publish_res:
-        raise Exception(f"Publish failed: {publish_res}")
-    log(f"[IG OK] Media ID: {publish_res['id']}")
+        raise Exception(f"Meta processing timed out (90s): {last_st}")
+
+    # 4. Publish Reel
+    p_res = requests.post(
+        f"{base}/{ig_user_id}/media_publish",
+        data={"creation_id": cid, "access_token": access_token},
+        timeout=30,
+    ).json()
+    if not p_res.get("id"):
+        raise Exception(f"Meta publish failed: {p_res}")
+    return p_res["id"]
+     
 
 def publish_short_to_youtube(file_path, title, description, refresh_token):
     tok_res = requests.post(
