@@ -1075,7 +1075,8 @@ def upload_for_meta_download(file_path):
         return res.text.strip()
     raise Exception("All 5 relay upload hosts timed out.")
 
-def publish_ig_reel(ig_user_id, access_token, mp4_path, caption, api_ver="v21.0"):
+def publish_ig_reel(ig_user_id, mp4_path, caption, access_token, api_ver="v21.0"):
+    
     base = f"https://graph.facebook.com/{api_ver}"
 
     # 1. Create resumable Reels container
