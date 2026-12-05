@@ -1139,7 +1139,7 @@ def publish_ig_reel(ig_user_id, access_token, mp4_path, caption, api_ver="v21.0"
     if not p_res.get("id"):
         raise Exception(f"Meta publish failed: {p_res}")
     return p_res["id"]
-    publish_reel_to_instagram = publish_ig_reel
+        publish_reel_to_instagram = publish_ig_reel
     
 
 def publish_short_to_youtube(file_path, title, description, refresh_token):
