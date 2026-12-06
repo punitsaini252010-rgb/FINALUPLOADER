@@ -78,7 +78,17 @@ DEFAULT_TARGET_IG_ACCOUNTS = [
     "https://www.instagram.com/aureonlux?avpt=MTJzNmY5cGNpbWZi",
     "https://www.instagram.com/luxurclassy?dmpr=MWNnYnVsbGUxcGpjaw==",
     "https://www.instagram.com/leornabs?gwpx=cHUwejFhYWNqeTVx",
+    "https://www.instagram.com/theheircircle?fqnt=MTFsdmUya3Q5Y3JkMw==",
+    "https://www.instagram.com/moneyrefined?bqrl=MTVsOHUycm9vbHM3NQ==",
+    "https://www.instagram.com/heritlegacy?bqrl=M2Jpa200MWQzc2Jq",
+    "https://www.instagram.com/elegantlyrich?fqnt=dmg1djB2Mmhod3g0",
+    "https://www.instagram.com/millionaire1ife?avpt=YTVjY2oyaGxpODN1",
+    "https://www.instagram.com/millionmaxxed?fqnt=MXVtbDczM3NucnBqbg==",
+    "https://www.instagram.com/novaurx?dmpr=MXNmNDZhY2MyamloNg==",
+    "https://www.instagram.com/sylexreal?evlk=MWE0YXF2M2R4aDY5OA==",
+    "https://www.instagram.com/luxivanta?hvrq=MW5qeWJycjVuYjNiOA==",
 ]
+
 _ENV_SOURCES = [u.strip() for u in re.split(r"[\n,]+", os.getenv("IG_SOURCE_ACCOUNTS") or "") if u.strip()]
 TARGET_IG_ACCOUNTS_TO_SCRAPE = _ENV_SOURCES if _ENV_SOURCES else DEFAULT_TARGET_IG_ACCOUNTS
 
