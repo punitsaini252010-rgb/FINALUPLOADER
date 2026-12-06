@@ -620,7 +620,6 @@ def get_connected_instagram_accounts(tokens):
 # ==========================================
 import json
 
-HISTORY_FILE = "account_history.json"
 FONT_THIN = "arc_thin.ttf"
 
 ARC_HOOKS = [
