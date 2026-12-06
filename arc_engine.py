@@ -1222,8 +1222,7 @@ def main():
 
                 pool_clips = [(p, cid, False) for cid, p in downloaded_cache.items() if os.path.exists(p)]
                 render(source_video, out_mp4, clips=pool_clips, bank=shot_bank, font=font_path, tag=f"ig{index}")
-                public_url = upload_for_meta_download(out_mp4)
-                publish_reel_to_instagram(ig_uid, public_url, build_caption(index), acc["token"])
+                publish_ig_reel(ig_uid, acc["token"], out_mp4, build_caption(index))
                 append_to_set_file(HISTORY_FILE, f"{ig_uid}:{chosen_id}", posted_history)
                 ig_ok += 1
                 posted_this_node = True
