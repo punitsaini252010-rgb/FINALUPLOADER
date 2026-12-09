@@ -2,7 +2,13 @@ name: ARC Unified Autonomous Engine
 
 on:
   schedule:
-    - cron: 0 */2 * * *
+    # 6 Tier-1 Golden Waves (UTC) — staggered off :00/:30 to prevent GitHub queue drops
+    - cron: '17 12 * * *' # UK/EU Lunch (12:17 GMT / 13:17 CET) + US East Morning (07:17 EST)
+    - cron: '17 15 * * *' # US Morning Peak (10:17 EST / 07:17 PST) + UK Afternoon (15:17 GMT)
+    - cron: '17 18 * * *' # UK/EU After-Work Peak (18:17 GMT / 19:17 CET) + US Lunch (13:17 EST)
+    - cron: '47 20 * * *' # UK/EU Prime Night (20:47 GMT / 21:47 CET) + US Afternoon (15:47 EST)
+    - cron: '17 23 * * *' # US After-Work Peak (18:17 EST / 15:17 PST) + AU Morning (10:17 AEDT)
+    - cron: '17 1 * * *'  # US/Canada Prime Night (20:17 EST / 17:17 PST) + AU Lunch (12:17 AEDT)
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +21,7 @@ permissions:
 jobs:
   run-autonomous-fleet:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 95
 
     steps:
       - name: Checkout Repository
@@ -43,7 +49,7 @@ jobs:
           ffmpeg -version | head -n 1
           edge-tts --version
 
-      - name: Run ARC Engine
+      - name: Run ARC Engine (Hard-Capped at 75m so State Always Saves)
         env:
           META_TOKEN_1: ${{ secrets.META_TOKEN_1 }}
           META_TOKEN_2: ${{ secrets.META_TOKEN_2 }}
@@ -53,18 +59,21 @@ jobs:
           YT_REFRESH_TOKENS: ${{ secrets.YT_REFRESH_TOKENS }}
           IG_COOKIES_TXT: ${{ secrets.IG_COOKIES_TXT }}
           IG_SOURCE_ACCOUNTS: ${{ secrets.IG_SOURCE_ACCOUNTS }}
-        run: python arc_engine.py
+        run: |
+          timeout -k 30s 75m python arc_engine.py || echo "Wave exited or hit 75m cap; proceeding to save state."
 
       - name: Save Harvester Pool & Posted History
+        if: always()
         run: |
           git config --local user.name "arc-bot"
           git config --local user.email "action@github.com"
           git add posted_history.json arc_ig_history.txt arc_dead_shortcodes.txt arc_discovered_pool.txt 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Update ARC harvester pool and posted history [skip ci]"
-            git pull --rebase --autostash origin HEAD || true
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin HEAD && git push && break
+              sleep 5
+            done
           else
             echo "No state file updates to commit."
           fi
-          
