@@ -1254,4 +1254,3 @@ if __name__ == "__main__":
         log(f"[GLOBAL OVERFLOW] Exception caught: {fatal_err}")
         sys.exit(0)
 # END_ARC_ENGINE
-        f"ht
