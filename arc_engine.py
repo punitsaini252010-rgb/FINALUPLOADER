@@ -468,11 +468,12 @@ def harvest_handle_fresh_reels(handle, seen_shortcodes, dead_shortcodes, burned_
     except Exception:
         pass
 
-    for m_url
-        in [f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/",
+        for m_url in [
+        f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/",
         f"https://r.jina.ai/https://www.instagram.com/{handle}/",
         f"https://www.ddinstagram.com/u/{handle}",
     ]:
+        
         if count >= 14:
             break
         try:
