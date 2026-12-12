@@ -467,21 +467,9 @@ def harvest_handle_fresh_reels(handle, seen_shortcodes, dead_shortcodes, burned_
                         count += extract_all_shortcodes_from_text(handle, gr.text, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog)
     except Exception:
         pass
-
-        for m_url in [
-        f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/",
-        f"https://r.jina.ai/https://www.instagram.com/{handle}/",
-        f"https://www.ddinstagram.com/u/{handle}",
-    ]:
-        if count >= 14:
-            break
-        try:
-            r = requests.get(m_url, headers=BROWSER_HEADERS, timeout=14)
-            if r.status_code == 200 and len(r.text) > 200:
-                count += extract_all_shortcodes_from_text(handle, r.text, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog)
-        except Exception:
-            pass
-            
+    for m_url in [f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/", f"https://www.ddinstagram.com/u/{handle}"]:
+        count += extract_all_shortcodes_from_text(handle, requests.get(m_url, headers=BROWSER_HEADERS, timeout=12).text, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog) if count < 14 else 0
+        
 
     if count < 10:
         for profile_url in [f"https://www.instagram.com/{handle}/reels/", f"https://www.instagram.com/{handle}/"]:
