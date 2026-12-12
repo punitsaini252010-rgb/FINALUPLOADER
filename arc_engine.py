@@ -1252,6 +1252,7 @@ if __name__ == "__main__":
     except Exception as fatal_err:
         log(f"[GLOBAL OVERFLOW] Exception caught: {fatal_err}")
         sys.exit(0)
-# END_ARC_ENGINE
-                                                                            picked_ids, picked_paths = pick_exclusive_reels_for_account(
-                        
+# END_ARC_ENGINE 
+                try:
+                    acc_used = account_store.get_account_used_reels(yt_key)
+                    picked_ids, picked_paths = pick_exclusive_reels_for_account(
