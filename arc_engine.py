@@ -397,7 +397,6 @@ def save_and_verify_stream(raw_url, out_path, headers=None):
         pass
     return False
 
-
 def register_shortcode(handle, sc, v_url, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog):
     if not sc or len(sc) < 8 or len(sc) > 15:
         return 0
@@ -467,7 +466,8 @@ def harvest_handle_fresh_reels(handle, seen_shortcodes, dead_shortcodes, burned_
                         count += extract_all_shortcodes_from_text(handle, gr.text, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog)
     except Exception:
         pass
-        for m_url in [
+
+    for m_url in [
         f"https://r.jina.ai/https://www.instagram.com/{handle}/reels/",
         f"https://r.jina.ai/https://www.instagram.com/{handle}/",
         f"https://www.ddinstagram.com/u/{handle}",
@@ -480,7 +480,7 @@ def harvest_handle_fresh_reels(handle, seen_shortcodes, dead_shortcodes, burned_
                 count += extract_all_shortcodes_from_text(handle, r.text, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog)
         except Exception:
             pass
-            
+
     if count < 10:
         for profile_url in [f"https://www.instagram.com/{handle}/reels/", f"https://www.instagram.com/{handle}/"]:
             try:
@@ -1253,3 +1253,5 @@ if __name__ == "__main__":
         log(f"[GLOBAL OVERFLOW] Exception caught: {fatal_err}")
         sys.exit(0)
 # END_ARC_ENGINE
+                                                                            picked_ids, picked_paths = pick_exclusive_reels_for_account(
+                        
