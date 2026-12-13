@@ -513,58 +513,7 @@ def harvest_handle_fresh_reels(handle, seen_shortcodes, dead_shortcodes, burned_
     return count
 
 
-def build_fresh_reel_catalog(dead_shortcodes, burned_reels, cookie_path=None):
-    catalog = []
-    seen_shortcodes = set()
-    discovered_pool_set = load_set_file(DISCOVERED_POOL_FILE)
 
-    clean_handles = []
-    for raw in TARGET_IG_ACCOUNTS_TO_SCRAPE:
-        h = extract_ig_handle(raw)
-        if h and h not in clean_handles:
-            clean_handles.append(h)
-
-    active_handles_set = set(clean_handles)
-    random.shuffle(clean_handles)
-
-    for handle in clean_handles:
-        c = harvest_handle_fresh_reels(
-            handle, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog, cookie_path
-        )
-        log(f"[CATALOG] Harvested {c} brand-new unused Reels from @{handle}")
-        time.sleep(random.uniform(0.9, 1.8))
-
-    restored = 0
-    for entry in discovered_pool_set:
-        if "|" in entry:
-            h, cid = entry.split("|", 1)
-            h, cid = h.strip().lower(), cid.strip()
-            if (
-                h in active_handles_set
-                and cid.startswith("ig_")
-                and cid not in seen_shortcodes
-                and cid not in dead_shortcodes
-                and cid not in burned_reels
-            ):
-                sc = cid[3:]
-                seen_shortcodes.add(cid)
-                catalog.append((cid, "", f"https://www.instagram.com/reel/{sc}/", h))
-                restored += 1
-
-    if os.path.exists(LINKS_FILE):
-        try:
-            with open(LINKS_FILE, "r", encoding="utf-8") as f:
-                for line in f:
-                    clean_u, cid = resolve_and_normalize_link(line.strip())
-                    if clean_u and cid and cid not in seen_shortcodes and cid not in dead_shortcodes and cid not in burned_reels:
-                        seen_shortcodes.add(cid)
-                        catalog.append((cid, "", clean_u, "reel_links.txt"))
-        except Exception:
-            pass
-
-    random.shuffle(catalog)
-    log(f"[CATALOG READY] {len(catalog)} strictly unused Reels ready across {len(clean_handles)} sources ({restored} unused from pool).")
-    return catalog
 
 
 def try_route_embed_page(shortcode, out_path):
@@ -587,7 +536,58 @@ def try_route_embed_page(shortcode, out_path):
                 pass
     return False
 
+def build_fresh_reel_catalog(dead_shortcodes, burned_reels, cookie_path=None):
+    catalog = []
+    seen_shortcodes = set()
+    discovered_pool_set = load_set_file(DISCOVERED_POOL_FILE)
 
+    clean_handles = []
+    for raw in TARGET_IG_ACCOUNTS_TO_SCRAPE:
+        h = extract_ig_handle(raw)
+        if h and h not in clean_handles:
+            clean_handles.append(h)
+
+    active_handles_set = set(clean_handles)
+    random.shuffle(clean_handles)
+
+    for handle in clean_handles:
+        c = harvest_handle_fresh_reels(
+            handle, seen_shortcodes, dead_shortcodes, burned_reels, discovered_pool_set, catalog, cookie_path
+        )
+        log(f"[CATALOG] Harvested {c} new Reels from @{handle}")
+        time.sleep(random.uniform(0.9, 1.8))
+
+    restored = 0
+    for entry in discovered_pool_set:
+        if "|" in entry:
+            h, cid = entry.split("|", 1)
+            h, cid = h.strip().lower(), cid.strip()
+            if (
+                h in active_handles_set
+                and cid.startswith("ig_")
+                and cid not in seen_shortcodes
+                and cid not in dead_shortcodes
+            ):
+                sc = cid[3:]
+                seen_shortcodes.add(cid)
+                catalog.append((cid, "", f"https://www.instagram.com/reel/{sc}/", h))
+                restored += 1
+
+    if os.path.exists(LINKS_FILE):
+        try:
+            with open(LINKS_FILE, "r", encoding="utf-8") as f:
+                for line in f:
+                    clean_u, cid = resolve_and_normalize_link(line.strip())
+                    if clean_u and cid and cid not in seen_shortcodes and cid not in dead_shortcodes:
+                        seen_shortcodes.add(cid)
+                        catalog.append((cid, "", clean_u, "reel_links.txt"))
+        except Exception:
+            pass
+
+    random.shuffle(catalog)
+    log(f"[CATALOG READY] {len(catalog)} candidate Reels ready across {len(clean_handles)} sources ({restored} from pool).")
+    return catalog
+            
 def try_route_bot_proxies(shortcode, out_path):
     for host in ["www.vxinstagram.com", "d.ddinstagram.com", "www.ddinstagram.com", "www.kkinstagram.com"]:
         proxy_url = f"https://{host}/reel/{shortcode}"
