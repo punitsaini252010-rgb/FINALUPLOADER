@@ -695,14 +695,21 @@ def pick_exclusive_reels_for_account(
     cookie_path=None,
 ):
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    candidates = [
+
+    primary = [
         item for item in master_catalog
         if item[0] not in dead_shortcodes
-        and item[0] not in burned_reels
         and item[0] not in account_used_reels
         and item[0] not in used_in_wave
     ]
-    random.shuffle(candidates)
+    secondary = [
+        item for item in master_catalog
+        if item[0] not in dead_shortcodes
+        and item[0] not in account_used_reels
+    ]
+    random.shuffle(primary)
+    random.shuffle(secondary)
+    candidates = primary + [x for x in secondary if x[0] not in {p[0] for p in primary}]
 
     picked_ids = []
     picked_paths = []
@@ -722,11 +729,12 @@ def pick_exclusive_reels_for_account(
             picked_ids.append(canonical_id)
             picked_paths.append(full_path)
             downloaded_files_to_clean.append(full_path)
-            log(f"[FRESH PICK] {canonical_id} (@{source_handle}) -> exclusive for {account_key} ({len(picked_paths)}/{target_count})")
+            log(f"[PICK] {canonical_id} (@{source_handle}) -> {account_key} ({len(picked_paths)}/{target_count})")
         else:
             append_to_set_file(DEAD_SHORTCODES_FILE, canonical_id, dead_shortcodes)
 
     return picked_ids, picked_paths
+    
 
 
 # ==========================================
