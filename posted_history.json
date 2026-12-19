@@ -1873,10 +1873,12 @@
       "ig_DRkVOCtE8VX",
       "ig_Da5tQhJvy7j",
       "ig_DTbGy31EhfO",
-      "ig_DhFpmQBBTnl"
+      "ig_DhFpmQBBTnl",
+      "ig_DhE5lkKBzvf",
+      "ig_DhGgkT4hB79",
+      "ig_DTXwxroErRK"
     ],
     "used_hooks": [
-      10,
       9,
       8,
       14,
@@ -1890,10 +1892,10 @@
       7,
       4,
       1,
-      6
+      6,
+      2
     ],
     "used_end_ctas": [
-      8,
       5,
       6,
       0,
@@ -1903,10 +1905,10 @@
       10,
       11,
       3,
-      9
+      9,
+      2
     ],
     "used_captions": [
-      8,
       7,
       10,
       6,
@@ -1916,10 +1918,10 @@
       3,
       11,
       2,
-      0
+      0,
+      1
     ],
     "used_titles": [
-      11,
       2,
       8,
       4,
@@ -1929,10 +1931,11 @@
       9,
       6,
       10,
-      0
+      0,
+      1
     ],
-    "total_posts": 12,
-    "last_posted_utc": "2026-12-18T18:02:35Z"
+    "total_posts": 13,
+    "last_posted_utc": "2026-12-19T02:09:07Z"
   },
   "17841479949463812": {
     "label": "arcbloodline10",
