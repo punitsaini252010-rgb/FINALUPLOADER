@@ -46,10 +46,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      1,
       6,
       5,
       8,
@@ -63,10 +64,10 @@
       11,
       14,
       13,
-      4
+      4,
+      2
     ],
     "used_end_ctas": [
-      1,
       5,
       7,
       11,
@@ -76,10 +77,10 @@
       0,
       6,
       10,
-      8
+      8,
+      3
     ],
     "used_captions": [
-      1,
       11,
       5,
       6,
@@ -89,10 +90,10 @@
       7,
       3,
       8,
-      0
+      0,
+      10
     ],
     "used_titles": [
-      3,
       1,
       8,
       0,
@@ -102,10 +103,11 @@
       9,
       4,
       2,
-      6
+      6,
+      10
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:32:10Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:44:09Z"
   },
   "17841434922601757": {
     "label": "arcbloodline3",
@@ -155,10 +157,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      4,
       1,
       9,
       8,
@@ -172,10 +175,10 @@
       11,
       6,
       12,
-      3
+      3,
+      15
     ],
     "used_end_ctas": [
-      7,
       9,
       8,
       3,
@@ -185,10 +188,10 @@
       4,
       6,
       11,
-      5
+      5,
+      2
     ],
     "used_captions": [
-      5,
       1,
       9,
       10,
@@ -198,10 +201,10 @@
       3,
       0,
       11,
-      8
+      8,
+      6
     ],
     "used_titles": [
-      11,
       2,
       8,
       10,
@@ -211,10 +214,11 @@
       3,
       7,
       6,
-      0
+      0,
+      1
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:54:42Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:53:00Z"
   },
   "17841478219618625": {
     "label": "arcbloodline23",
@@ -264,10 +268,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      4,
       7,
       6,
       3,
@@ -281,10 +286,10 @@
       11,
       15,
       9,
-      5
+      5,
+      8
     ],
     "used_end_ctas": [
-      2,
       7,
       10,
       8,
@@ -294,10 +299,10 @@
       4,
       6,
       0,
-      3
+      3,
+      1
     ],
     "used_captions": [
-      1,
       0,
       4,
       10,
@@ -307,10 +312,10 @@
       11,
       8,
       5,
-      6
+      6,
+      7
     ],
     "used_titles": [
-      8,
       9,
       5,
       4,
@@ -320,10 +325,11 @@
       10,
       0,
       1,
-      11
+      11,
+      7
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:58:42Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:39:51Z"
   },
   "17841479704912056": {
     "label": "arcbloodline22",
@@ -373,10 +379,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      8,
       10,
       14,
       11,
@@ -390,10 +397,10 @@
       4,
       13,
       3,
-      7
+      7,
+      0
     ],
     "used_end_ctas": [
-      10,
       5,
       1,
       3,
@@ -403,10 +410,10 @@
       11,
       0,
       4,
-      7
+      7,
+      9
     ],
     "used_captions": [
-      2,
       3,
       1,
       9,
@@ -416,10 +423,10 @@
       4,
       5,
       6,
-      11
+      11,
+      10
     ],
     "used_titles": [
-      10,
       7,
       4,
       11,
@@ -429,10 +436,11 @@
       0,
       8,
       2,
-      3
+      3,
+      9
     ],
-    "total_posts": 23,
-    "last_posted_utc": "2026-12-21T22:44:36Z"
+    "total_posts": 24,
+    "last_posted_utc": "2026-12-22T23:46:05Z"
   },
   "17841479698700619": {
     "label": "arcbloodline17",
@@ -481,10 +489,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      0,
       13,
       2,
       7,
@@ -498,10 +507,10 @@
       15,
       1,
       4,
-      9
+      9,
+      14
     ],
     "used_end_ctas": [
-      0,
       11,
       7,
       3,
@@ -511,10 +520,10 @@
       2,
       6,
       8,
-      4
+      4,
+      1
     ],
     "used_captions": [
-      11,
       5,
       7,
       9,
@@ -524,10 +533,10 @@
       0,
       6,
       4,
-      3
+      3,
+      2
     ],
     "used_titles": [
-      7,
       10,
       0,
       4,
@@ -537,10 +546,11 @@
       9,
       6,
       5,
-      3
+      3,
+      2
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:01:56Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:21:04Z"
   },
   "17841480159582072": {
     "label": "arcbloodline26",
@@ -589,10 +599,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      7,
       15,
       1,
       3,
@@ -606,10 +617,10 @@
       5,
       12,
       6,
-      14
+      14,
+      9
     ],
     "used_end_ctas": [
-      1,
       4,
       6,
       7,
@@ -619,10 +630,10 @@
       5,
       8,
       2,
-      0
+      0,
+      11
     ],
     "used_captions": [
-      0,
       2,
       10,
       4,
@@ -632,10 +643,10 @@
       9,
       11,
       8,
-      5
+      5,
+      3
     ],
     "used_titles": [
-      4,
       8,
       0,
       1,
@@ -645,10 +656,11 @@
       7,
       11,
       9,
-      3
+      3,
+      2
     ],
-    "total_posts": 23,
-    "last_posted_utc": "2026-12-21T23:15:02Z"
+    "total_posts": 24,
+    "last_posted_utc": "2026-12-22T23:26:13Z"
   },
   "17841478650242926": {
     "label": "arcbloodline15",
@@ -696,10 +708,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      11,
       3,
       9,
       10,
@@ -713,10 +726,10 @@
       2,
       7,
       15,
-      5
+      5,
+      4
     ],
     "used_end_ctas": [
-      3,
       2,
       10,
       8,
@@ -726,10 +739,10 @@
       0,
       5,
       9,
-      6
+      6,
+      4
     ],
     "used_captions": [
-      8,
       7,
       10,
       11,
@@ -739,10 +752,10 @@
       2,
       5,
       6,
-      9
+      9,
+      4
     ],
     "used_titles": [
-      7,
       11,
       9,
       6,
@@ -752,10 +765,11 @@
       5,
       1,
       3,
-      10
+      10,
+      2
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:21:44Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:41:57Z"
   },
   "17841478107058467": {
     "label": "arcbloodline30",
@@ -805,10 +819,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      9,
       6,
       7,
       1,
@@ -822,10 +837,10 @@
       4,
       10,
       8,
-      11
+      11,
+      13
     ],
     "used_end_ctas": [
-      0,
       2,
       6,
       8,
@@ -835,10 +850,10 @@
       5,
       3,
       9,
-      11
+      11,
+      10
     ],
     "used_captions": [
-      11,
       3,
       9,
       8,
@@ -848,10 +863,10 @@
       2,
       4,
       0,
-      6
+      6,
+      5
     ],
     "used_titles": [
-      1,
       6,
       11,
       0,
@@ -861,10 +876,11 @@
       4,
       10,
       8,
-      2
+      2,
+      7
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:51:38Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:35:28Z"
   },
   "17841479680193452": {
     "label": "arcbloodline14",
@@ -913,10 +929,11 @@
       "ig_DdobzTWg7VX",
       "ig_DhLAQsVhRId",
       "ig_DfSVUCtir-X",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      3,
       6,
       4,
       2,
@@ -930,10 +947,10 @@
       1,
       0,
       9,
-      14
+      14,
+      10
     ],
     "used_end_ctas": [
-      9,
       7,
       0,
       6,
@@ -943,10 +960,10 @@
       5,
       1,
       4,
-      10
+      10,
+      2
     ],
     "used_captions": [
-      7,
       6,
       4,
       9,
@@ -956,10 +973,10 @@
       10,
       3,
       5,
-      8
+      8,
+      11
     ],
     "used_titles": [
-      11,
       4,
       6,
       8,
@@ -969,10 +986,11 @@
       5,
       9,
       0,
-      3
+      3,
+      10
     ],
-    "total_posts": 18,
-    "last_posted_utc": "2026-12-22T00:39:03Z"
+    "total_posts": 19,
+    "last_posted_utc": "2026-12-22T23:30:33Z"
   },
   "17841478197654065": {
     "label": "arcbloodline11",
@@ -1020,10 +1038,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DhLAQsVhRId",
       "ig_DHCEYpTT_b6",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      3,
       0,
       13,
       10,
@@ -1037,10 +1056,10 @@
       4,
       12,
       11,
-      2
+      2,
+      5
     ],
     "used_end_ctas": [
-      6,
       3,
       1,
       4,
@@ -1050,10 +1069,10 @@
       7,
       10,
       5,
-      9
+      9,
+      2
     ],
     "used_captions": [
-      0,
       2,
       4,
       3,
@@ -1063,10 +1082,10 @@
       10,
       5,
       11,
-      7
+      7,
+      1
     ],
     "used_titles": [
-      1,
       2,
       10,
       11,
@@ -1076,10 +1095,11 @@
       9,
       7,
       6,
-      3
+      3,
+      8
     ],
-    "total_posts": 18,
-    "last_posted_utc": "2026-12-22T00:36:51Z"
+    "total_posts": 19,
+    "last_posted_utc": "2026-12-22T23:14:58Z"
   },
   "17841479670204779": {
     "label": "arcbloodline13",
@@ -1127,10 +1147,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      10,
       7,
       11,
       5,
@@ -1144,10 +1165,10 @@
       3,
       0,
       9,
-      8
+      8,
+      6
     ],
     "used_end_ctas": [
-      8,
       4,
       1,
       7,
@@ -1157,10 +1178,10 @@
       0,
       5,
       10,
-      9
+      9,
+      2
     ],
     "used_captions": [
-      9,
       5,
       4,
       1,
@@ -1170,10 +1191,10 @@
       0,
       6,
       7,
-      11
+      11,
+      3
     ],
     "used_titles": [
-      5,
       3,
       8,
       2,
@@ -1183,10 +1204,11 @@
       10,
       6,
       0,
-      9
+      9,
+      7
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:29:42Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:37:31Z"
   },
   "17841479705178370": {
     "label": "arcbloodline7",
@@ -1235,10 +1257,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      13,
       0,
       9,
       3,
@@ -1252,10 +1275,10 @@
       4,
       1,
       6,
-      11
+      11,
+      15
     ],
     "used_end_ctas": [
-      4,
       11,
       7,
       8,
@@ -1265,10 +1288,10 @@
       5,
       2,
       1,
-      9
+      9,
+      3
     ],
     "used_captions": [
-      9,
       3,
       4,
       0,
@@ -1278,10 +1301,10 @@
       10,
       8,
       11,
-      2
+      2,
+      6
     ],
     "used_titles": [
-      9,
       5,
       10,
       0,
@@ -1291,10 +1314,11 @@
       2,
       6,
       3,
-      4
+      4,
+      8
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:06:22Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:48:46Z"
   },
   "17841479644775840": {
     "label": "arcbloodline28",
@@ -1342,10 +1366,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      11,
       6,
       12,
       3,
@@ -1359,10 +1384,10 @@
       10,
       14,
       13,
-      9
+      9,
+      5
     ],
     "used_end_ctas": [
-      5,
       0,
       6,
       9,
@@ -1372,10 +1397,10 @@
       3,
       4,
       11,
-      10
+      10,
+      1
     ],
     "used_captions": [
-      8,
       2,
       11,
       1,
@@ -1385,10 +1410,10 @@
       6,
       5,
       3,
-      0
+      0,
+      7
     ],
     "used_titles": [
-      5,
       4,
       11,
       8,
@@ -1398,10 +1423,11 @@
       3,
       1,
       2,
-      10
+      10,
+      0
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:17:08Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:13:00Z"
   },
   "17841433916308922": {
     "label": "arcbloodline4",
@@ -1449,10 +1475,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      4,
       9,
       6,
       8,
@@ -1466,10 +1493,10 @@
       14,
       3,
       13,
-      1
+      1,
+      2
     ],
     "used_end_ctas": [
-      9,
       2,
       5,
       6,
@@ -1479,10 +1506,10 @@
       10,
       11,
       8,
-      4
+      4,
+      3
     ],
     "used_captions": [
-      8,
       4,
       3,
       1,
@@ -1492,10 +1519,10 @@
       2,
       0,
       11,
-      9
+      9,
+      5
     ],
     "used_titles": [
-      11,
       3,
       1,
       8,
@@ -1505,10 +1532,11 @@
       7,
       10,
       5,
-      2
+      2,
+      4
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:49:21Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:50:52Z"
   },
   "17841478171916035": {
     "label": "arcbloodline21",
@@ -1558,10 +1586,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      13,
       8,
       12,
       14,
@@ -1575,10 +1604,10 @@
       9,
       11,
       6,
-      10
+      10,
+      0
     ],
     "used_end_ctas": [
-      1,
       5,
       7,
       0,
@@ -1588,10 +1617,10 @@
       8,
       3,
       6,
-      11
+      11,
+      10
     ],
     "used_captions": [
-      9,
       5,
       8,
       0,
@@ -1601,10 +1630,10 @@
       1,
       7,
       4,
-      11
+      11,
+      6
     ],
     "used_titles": [
-      4,
       5,
       11,
       1,
@@ -1614,10 +1643,11 @@
       3,
       0,
       6,
-      8
+      8,
+      2
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:04:19Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:28:38Z"
   },
   "17841479926604971": {
     "label": "arcbloodline8",
@@ -1667,10 +1697,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      12,
       0,
       4,
       5,
@@ -1684,10 +1715,10 @@
       8,
       13,
       2,
-      10
+      10,
+      1
     ],
     "used_end_ctas": [
-      10,
       9,
       3,
       5,
@@ -1697,10 +1728,10 @@
       1,
       6,
       11,
-      8
+      8,
+      4
     ],
     "used_captions": [
-      5,
       1,
       2,
       3,
@@ -1710,10 +1741,10 @@
       6,
       8,
       0,
-      11
+      11,
+      10
     ],
     "used_titles": [
-      9,
       6,
       3,
       8,
@@ -1723,10 +1754,11 @@
       4,
       0,
       5,
-      7
+      7,
+      1
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:53:08Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:17:23Z"
   },
   "17841478650572157": {
     "label": "arcbloodline9",
@@ -1775,10 +1807,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      2,
       13,
       7,
       1,
@@ -1792,23 +1825,23 @@
       3,
       4,
       10,
-      5
-    ],
-    "used_end_ctas": [
-      10,
-      2,
-      0,
       5,
-      3,
-      11,
-      7,
-      1,
-      8,
-      6,
       9
     ],
+    "used_end_ctas": [
+      2,
+      0,
+      5,
+      3,
+      11,
+      7,
+      1,
+      8,
+      6,
+      9,
+      4
+    ],
     "used_captions": [
-      4,
       0,
       1,
       5,
@@ -1818,10 +1851,10 @@
       9,
       6,
       11,
-      3
+      3,
+      7
     ],
     "used_titles": [
-      2,
       8,
       4,
       9,
@@ -1831,10 +1864,11 @@
       11,
       1,
       3,
-      0
+      0,
+      6
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:10:29Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:33:54Z"
   },
   "17841480133003419": {
     "label": "arcbloodline29",
@@ -1882,10 +1916,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      0,
       11,
       4,
       8,
@@ -1899,10 +1934,10 @@
       9,
       3,
       2,
-      7
+      7,
+      10
     ],
     "used_end_ctas": [
-      2,
       1,
       11,
       3,
@@ -1912,10 +1947,10 @@
       9,
       10,
       7,
-      8
+      8,
+      0
     ],
     "used_captions": [
-      1,
       10,
       9,
       7,
@@ -1925,10 +1960,10 @@
       8,
       3,
       2,
-      11
+      11,
+      6
     ],
     "used_titles": [
-      2,
       10,
       7,
       1,
@@ -1938,10 +1973,11 @@
       0,
       9,
       6,
-      3
+      3,
+      4
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:12:15Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:22:36Z"
   },
   "17841480000162299": {
     "label": "arcbloodline12",
@@ -1992,7 +2028,6 @@
       "ig_DhMhGjmhOAi"
     ],
     "used_hooks": [
-      12,
       15,
       9,
       14,
@@ -2006,10 +2041,10 @@
       8,
       13,
       0,
-      4
+      4,
+      11
     ],
     "used_end_ctas": [
-      7,
       2,
       1,
       6,
@@ -2019,10 +2054,10 @@
       0,
       8,
       10,
-      4
+      4,
+      11
     ],
     "used_captions": [
-      8,
       6,
       3,
       11,
@@ -2032,10 +2067,10 @@
       1,
       10,
       0,
-      7
+      7,
+      5
     ],
     "used_titles": [
-      7,
       11,
       8,
       5,
@@ -2045,7 +2080,8 @@
       4,
       0,
       6,
-      2
+      2,
+      1
     ],
     "total_posts": 19,
     "last_posted_utc": "2026-12-21T23:23:22Z"
@@ -2096,10 +2132,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      0,
       15,
       7,
       4,
@@ -2113,10 +2150,10 @@
       12,
       3,
       5,
-      11
+      11,
+      13
     ],
     "used_end_ctas": [
-      3,
       9,
       2,
       8,
@@ -2126,10 +2163,10 @@
       7,
       4,
       1,
-      10
+      10,
+      11
     ],
     "used_captions": [
-      2,
       0,
       1,
       8,
@@ -2139,10 +2176,10 @@
       5,
       4,
       9,
-      3
+      3,
+      11
     ],
     "used_titles": [
-      10,
       0,
       1,
       11,
@@ -2152,10 +2189,11 @@
       3,
       7,
       5,
-      9
+      9,
+      6
     ],
-    "total_posts": 20,
-    "last_posted_utc": "2026-12-21T23:19:12Z"
+    "total_posts": 21,
+    "last_posted_utc": "2026-12-22T23:55:17Z"
   },
   "17841479949463812": {
     "label": "arcbloodline10",
@@ -2204,10 +2242,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      5,
       15,
       4,
       9,
@@ -2221,10 +2260,10 @@
       6,
       11,
       8,
-      10
+      10,
+      1
     ],
     "used_end_ctas": [
-      11,
       9,
       5,
       1,
@@ -2234,10 +2273,10 @@
       10,
       6,
       3,
-      4
+      4,
+      2
     ],
     "used_captions": [
-      9,
       7,
       5,
       2,
@@ -2247,10 +2286,10 @@
       0,
       11,
       1,
-      10
+      10,
+      8
     ],
     "used_titles": [
-      1,
       4,
       8,
       3,
@@ -2260,10 +2299,11 @@
       5,
       6,
       9,
-      0
+      0,
+      10
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:46:47Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:24:14Z"
   },
   "17841432607615622": {
     "label": "arcbloodline2",
@@ -2311,10 +2351,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      6,
       4,
       13,
       1,
@@ -2328,10 +2369,10 @@
       3,
       5,
       7,
-      11
+      11,
+      15
     ],
     "used_end_ctas": [
-      11,
       7,
       3,
       10,
@@ -2341,10 +2382,10 @@
       9,
       2,
       4,
-      1
+      1,
+      6
     ],
     "used_captions": [
-      4,
       10,
       2,
       0,
@@ -2354,10 +2395,10 @@
       1,
       7,
       5,
-      8
+      8,
+      11
     ],
     "used_titles": [
-      4,
       1,
       10,
       5,
@@ -2367,10 +2408,11 @@
       8,
       11,
       3,
-      6
+      6,
+      2
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:42:24Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:32:30Z"
   },
   "17841479979046785": {
     "label": "arcbloodline25",
@@ -2420,10 +2462,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      1,
       5,
       10,
       13,
@@ -2437,10 +2480,10 @@
       15,
       14,
       8,
-      6
+      6,
+      7
     ],
     "used_end_ctas": [
-      1,
       5,
       4,
       3,
@@ -2450,10 +2493,10 @@
       6,
       2,
       11,
-      10
+      10,
+      8
     ],
     "used_captions": [
-      3,
       2,
       7,
       8,
@@ -2463,10 +2506,10 @@
       4,
       1,
       10,
-      6
+      6,
+      0
     ],
     "used_titles": [
-      11,
       5,
       1,
       8,
@@ -2476,10 +2519,11 @@
       0,
       10,
       4,
-      9
+      9,
+      3
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:25:52Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:18:51Z"
   },
   "17841480170081636": {
     "label": "arcbloodline27",
@@ -2528,10 +2572,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      14,
       15,
       2,
       3,
@@ -2545,10 +2590,10 @@
       10,
       5,
       1,
-      11
+      11,
+      7
     ],
     "used_end_ctas": [
-      11,
       0,
       6,
       3,
@@ -2558,10 +2603,10 @@
       10,
       2,
       1,
-      8
+      8,
+      5
     ],
     "used_captions": [
-      2,
       4,
       5,
       1,
@@ -2571,10 +2616,10 @@
       7,
       10,
       0,
-      6
+      6,
+      11
     ],
     "used_titles": [
-      3,
       11,
       7,
       10,
@@ -2584,10 +2629,11 @@
       8,
       4,
       1,
-      5
+      5,
+      0
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:08:45Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:08:46Z"
   },
   "17841479762598088": {
     "label": "arcbloodline16",
@@ -2635,10 +2681,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      7,
       9,
       4,
       8,
@@ -2652,10 +2699,10 @@
       6,
       10,
       13,
-      5
+      5,
+      3
     ],
     "used_end_ctas": [
-      6,
       11,
       8,
       5,
@@ -2665,10 +2712,10 @@
       9,
       2,
       7,
-      1
+      1,
+      3
     ],
     "used_captions": [
-      3,
       10,
       0,
       8,
@@ -2678,10 +2725,10 @@
       11,
       1,
       6,
-      9
+      9,
+      7
     ],
     "used_titles": [
-      4,
       3,
       10,
       11,
@@ -2691,10 +2738,11 @@
       7,
       8,
       0,
-      1
+      1,
+      5
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T22:57:06Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:10:50Z"
   },
   "17841479689911700": {
     "label": "arcbloodline19",
@@ -2744,10 +2792,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      7,
       4,
       12,
       5,
@@ -2761,10 +2810,10 @@
       2,
       13,
       0,
-      3
+      3,
+      6
     ],
     "used_end_ctas": [
-      5,
       2,
       6,
       11,
@@ -2774,10 +2823,10 @@
       4,
       8,
       9,
-      1
+      1,
+      7
     ],
     "used_captions": [
-      9,
       0,
       8,
       4,
@@ -2787,10 +2836,10 @@
       1,
       3,
       6,
-      7
+      7,
+      11
     ],
     "used_titles": [
-      0,
       4,
       6,
       11,
@@ -2800,10 +2849,11 @@
       10,
       7,
       9,
-      5
+      5,
+      3
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:27:52Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:06:39Z"
   },
   "yt_2": {
     "label": "yt_2",
@@ -2853,10 +2903,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      5,
       13,
       0,
       15,
@@ -2870,10 +2921,10 @@
       6,
       1,
       10,
-      2
+      2,
+      7
     ],
     "used_end_ctas": [
-      11,
       9,
       5,
       7,
@@ -2883,10 +2934,10 @@
       0,
       3,
       6,
-      10
+      10,
+      1
     ],
     "used_captions": [
-      10,
       4,
       6,
       0,
@@ -2896,10 +2947,10 @@
       3,
       2,
       7,
-      8
+      8,
+      9
     ],
     "used_titles": [
-      1,
       5,
       4,
       2,
@@ -2909,10 +2960,11 @@
       11,
       3,
       7,
-      6
+      6,
+      9
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:32:22Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-23T00:00:29Z"
   },
   "yt_1": {
     "label": "yt_1",
@@ -2961,10 +3013,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      5,
       6,
       14,
       3,
@@ -2978,10 +3031,10 @@
       8,
       12,
       9,
-      11
+      11,
+      0
     ],
     "used_end_ctas": [
-      8,
       4,
       2,
       0,
@@ -2991,10 +3044,10 @@
       5,
       6,
       10,
-      7
+      7,
+      3
     ],
     "used_captions": [
-      11,
       9,
       7,
       4,
@@ -3004,10 +3057,10 @@
       0,
       3,
       8,
-      2
+      2,
+      5
     ],
     "used_titles": [
-      0,
       9,
       3,
       11,
@@ -3017,10 +3070,11 @@
       8,
       4,
       1,
-      7
+      7,
+      10
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:33:20Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:55:25Z"
   },
   "yt_3": {
     "label": "yt_3",
@@ -3069,10 +3123,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      7,
       8,
       3,
       12,
@@ -3086,10 +3141,10 @@
       6,
       11,
       1,
-      13
+      13,
+      10
     ],
     "used_end_ctas": [
-      4,
       9,
       0,
       8,
@@ -3099,10 +3154,10 @@
       2,
       7,
       6,
-      11
+      11,
+      1
     ],
     "used_captions": [
-      6,
       9,
       8,
       4,
@@ -3112,10 +3167,10 @@
       5,
       2,
       1,
-      11
+      11,
+      7
     ],
     "used_titles": [
-      5,
       6,
       8,
       2,
@@ -3125,10 +3180,11 @@
       7,
       4,
       9,
-      11
+      11,
+      3
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:35:30Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:59:40Z"
   },
   "yt_0": {
     "label": "yt_0",
@@ -3178,10 +3234,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      15,
       13,
       0,
       10,
@@ -3195,10 +3252,10 @@
       5,
       12,
       2,
-      11
+      11,
+      6
     ],
     "used_end_ctas": [
-      0,
       4,
       7,
       6,
@@ -3208,10 +3265,10 @@
       10,
       8,
       1,
-      2
+      2,
+      5
     ],
     "used_captions": [
-      6,
       5,
       1,
       10,
@@ -3221,10 +3278,10 @@
       2,
       8,
       9,
-      3
+      3,
+      7
     ],
     "used_titles": [
-      3,
       8,
       4,
       7,
@@ -3234,10 +3291,11 @@
       11,
       2,
       5,
-      9
+      9,
+      10
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:34:25Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:57:21Z"
   },
   "yt_7": {
     "label": "yt_7",
@@ -3286,10 +3344,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhP8zmshzRP",
+      "ig_DhQztDChJFW"
     ],
     "used_hooks": [
-      4,
       5,
       3,
       15,
@@ -3303,10 +3362,10 @@
       12,
       9,
       2,
-      10
+      10,
+      13
     ],
     "used_end_ctas": [
-      3,
       1,
       8,
       11,
@@ -3316,10 +3375,10 @@
       7,
       4,
       10,
-      5
+      5,
+      9
     ],
     "used_captions": [
-      9,
       4,
       3,
       8,
@@ -3329,10 +3388,10 @@
       6,
       11,
       10,
-      1
+      1,
+      5
     ],
     "used_titles": [
-      6,
       2,
       4,
       3,
@@ -3342,10 +3401,11 @@
       8,
       5,
       9,
-      7
+      7,
+      10
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:37:51Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-23T00:01:27Z"
   },
   "yt_6": {
     "label": "yt_6",
@@ -3394,10 +3454,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      3,
       10,
       9,
       8,
@@ -3411,10 +3472,10 @@
       0,
       6,
       7,
-      14
+      14,
+      5
     ],
     "used_end_ctas": [
-      4,
       10,
       7,
       11,
@@ -3424,10 +3485,10 @@
       2,
       5,
       1,
-      3
+      3,
+      0
     ],
     "used_captions": [
-      0,
       5,
       3,
       2,
@@ -3437,10 +3498,10 @@
       6,
       1,
       10,
-      4
+      4,
+      9
     ],
     "used_titles": [
-      5,
       7,
       0,
       3,
@@ -3450,10 +3511,11 @@
       4,
       8,
       11,
-      10
+      10,
+      9
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:37:01Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:58:19Z"
   },
   "yt_5": {
     "label": "yt_5",
@@ -3502,10 +3564,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      3,
       4,
       5,
       13,
@@ -3519,10 +3582,10 @@
       14,
       0,
       7,
-      11
+      11,
+      1
     ],
     "used_end_ctas": [
-      2,
       4,
       0,
       1,
@@ -3532,10 +3595,10 @@
       9,
       3,
       11,
-      8
+      8,
+      6
     ],
     "used_captions": [
-      5,
       4,
       6,
       1,
@@ -3545,10 +3608,10 @@
       8,
       11,
       2,
-      0
+      0,
+      7
     ],
     "used_titles": [
-      5,
       10,
       3,
       2,
@@ -3558,10 +3621,11 @@
       6,
       0,
       1,
-      11
+      11,
+      8
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:36:21Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:59:06Z"
   },
   "yt_4": {
     "label": "yt_4",
@@ -3611,10 +3675,11 @@
       "ig_DhLqKxcBw7y",
       "ig_DHCEYpTT_b6",
       "ig_DhLAQsVhRId",
-      "ig_DhMhGjmhOAi"
+      "ig_DhMhGjmhOAi",
+      "ig_DhQztDChJFW",
+      "ig_DhP8zmshzRP"
     ],
     "used_hooks": [
-      1,
       13,
       6,
       2,
@@ -3628,10 +3693,10 @@
       3,
       12,
       15,
-      14
+      14,
+      4
     ],
     "used_end_ctas": [
-      1,
       7,
       8,
       11,
@@ -3641,10 +3706,10 @@
       2,
       4,
       5,
-      3
+      3,
+      0
     ],
     "used_captions": [
-      6,
       11,
       2,
       4,
@@ -3654,10 +3719,10 @@
       0,
       8,
       3,
-      9
+      9,
+      7
     ],
     "used_titles": [
-      5,
       4,
       3,
       8,
@@ -3667,9 +3732,10 @@
       9,
       0,
       1,
-      2
+      2,
+      6
     ],
-    "total_posts": 22,
-    "last_posted_utc": "2026-12-21T23:38:52Z"
+    "total_posts": 23,
+    "last_posted_utc": "2026-12-22T23:56:25Z"
   }
 }
