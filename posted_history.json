@@ -51,7 +51,8 @@
       "ig_DhQztDChJFW",
       "ig_DQOSfQXjfbJ",
       "ig_DQObm-FDc-x",
-      "ig_DhbVWASJbQw"
+      "ig_DhbVWASJbQw",
+      "ig_Dhbi9hOM4Ve"
     ],
     "used_hooks": [
       7,
@@ -71,7 +72,8 @@
       10,
       12,
       16,
-      18
+      18,
+      17
     ],
     "used_end_ctas": [
       5,
@@ -113,24 +115,28 @@
       10,
       26,
       31,
-      34
+      34,
+      35
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T19:56:30Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:11:11Z",
     "used_cap_openers": [
       20,
       15,
-      8
+      8,
+      9
     ],
     "used_cap_middles": [
       3,
       4,
-      14
+      14,
+      12
     ],
     "used_ig_ctas": [
       2,
       6,
-      9
+      9,
+      1
     ]
   },
   "17841434922601757": {
@@ -209,7 +215,8 @@
       7,
       16,
       5,
-      17
+      17,
+      22
     ],
     "used_end_ctas": [
       9,
@@ -251,24 +258,28 @@
       1,
       16,
       33,
-      22
+      22,
+      21
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:03:02Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:09:22Z",
     "used_cap_openers": [
       5,
       3,
-      9
+      9,
+      22
     ],
     "used_cap_middles": [
       12,
       18,
-      7
+      7,
+      17
     ],
     "used_ig_ctas": [
       2,
       5,
-      8
+      8,
+      11
     ]
   },
   "17841478219618625": {
@@ -345,7 +356,8 @@
       10,
       23,
       13,
-      16
+      16,
+      18
     ],
     "used_end_ctas": [
       7,
@@ -387,24 +399,28 @@
       7,
       28,
       16,
-      13
+      13,
+      14
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:37:25Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:48:42Z",
     "used_cap_openers": [
       1,
       18,
-      6
+      6,
+      21
     ],
     "used_cap_middles": [
       13,
       12,
-      1
+      1,
+      15
     ],
     "used_ig_ctas": [
       7,
       3,
-      0
+      0,
+      8
     ]
   },
   "17841479704912056": {
@@ -461,7 +477,8 @@
       "ig_DQOSfQXjfbJ",
       "ig_DQObm-FDc-x",
       "ig_Dhb5cTEpQg_",
-      "ig_DhdVqzKAbjp"
+      "ig_DhdVqzKAbjp",
+      "ig_DhbVWASJbQw"
     ],
     "used_hooks": [
       12,
@@ -481,7 +498,8 @@
       1,
       6,
       22,
-      20
+      20,
+      18
     ],
     "used_end_ctas": [
       5,
@@ -523,24 +541,28 @@
       9,
       22,
       29,
-      17
+      17,
+      30
     ],
-    "total_posts": 51,
-    "last_posted_utc": "2026-12-27T20:16:46Z",
+    "total_posts": 52,
+    "last_posted_utc": "2026-12-27T22:44:39Z",
     "used_cap_openers": [
       0,
       2,
-      10
+      10,
+      14
     ],
     "used_cap_middles": [
       9,
       19,
-      2
+      2,
+      0
     ],
     "used_ig_ctas": [
       11,
       10,
-      4
+      4,
+      2
     ]
   },
   "17841479698700619": {
@@ -598,7 +620,8 @@
       "ig_DhapvwpTSmb",
       "ig_DhbOywuMd6P",
       "ig_DQObm-FDc-x",
-      "ig_DhdEp9MJpFE"
+      "ig_DhdEp9MJpFE",
+      "ig_Dhd6Pu7sY9q"
     ],
     "used_hooks": [
       11,
@@ -618,7 +641,8 @@
       3,
       23,
       8,
-      22
+      22,
+      17
     ],
     "used_end_ctas": [
       11,
@@ -660,24 +684,28 @@
       2,
       27,
       28,
-      35
+      35,
+      7
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:14:10Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:38:42Z",
     "used_cap_openers": [
       5,
       21,
-      16
+      16,
+      23
     ],
     "used_cap_middles": [
       18,
       6,
-      10
+      10,
+      12
     ],
     "used_ig_ctas": [
       4,
       1,
-      11
+      11,
+      0
     ]
   },
   "17841480159582072": {
@@ -755,7 +783,8 @@
       2,
       11,
       18,
-      20
+      20,
+      21
     ],
     "used_end_ctas": [
       4,
@@ -797,24 +826,28 @@
       2,
       20,
       35,
-      31
+      31,
+      17
     ],
-    "total_posts": 51,
-    "last_posted_utc": "2026-12-27T20:31:13Z",
+    "total_posts": 52,
+    "last_posted_utc": "2026-12-27T23:07:29Z",
     "used_cap_openers": [
       14,
       22,
-      13
+      13,
+      23
     ],
     "used_cap_middles": [
       4,
       0,
-      8
+      8,
+      16
     ],
     "used_ig_ctas": [
       11,
       3,
-      1
+      1,
+      8
     ]
   },
   "17841478650242926": {
@@ -871,7 +904,8 @@
       "ig_DQOSfQXjfbJ",
       "ig_DhbFXX2A8Xh",
       "ig_DhapvwpTSmb",
-      "ig_Dhb5cTEpQg_"
+      "ig_Dhb5cTEpQg_",
+      "ig_DhcHSxRgnJd"
     ],
     "used_hooks": [
       13,
@@ -891,7 +925,8 @@
       12,
       14,
       23,
-      18
+      18,
+      19
     ],
     "used_end_ctas": [
       2,
@@ -933,24 +968,28 @@
       2,
       15,
       18,
-      19
+      19,
+      26
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:35:10Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:24:22Z",
     "used_cap_openers": [
       23,
       5,
-      17
+      17,
+      7
     ],
     "used_cap_middles": [
       8,
       14,
-      1
+      1,
+      2
     ],
     "used_ig_ctas": [
       8,
       0,
-      4
+      4,
+      3
     ]
   },
   "17841478107058467": {
@@ -1030,7 +1069,8 @@
       3,
       20,
       14,
-      22
+      22,
+      17
     ],
     "used_end_ctas": [
       2,
@@ -1072,24 +1112,28 @@
       7,
       17,
       1,
-      24
+      24,
+      20
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T19:59:05Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:05:19Z",
     "used_cap_openers": [
       12,
       11,
-      22
+      22,
+      10
     ],
     "used_cap_middles": [
       15,
       13,
-      1
+      1,
+      9
     ],
     "used_ig_ctas": [
       8,
       4,
-      11
+      11,
+      5
     ]
   },
   "17841479680193452": {
@@ -1143,7 +1187,8 @@
       "ig_DhP8zmshzRP",
       "ig_DhQztDChJFW",
       "ig_DhapvwpTSmb",
-      "ig_DhbFXX2A8Xh"
+      "ig_DhbFXX2A8Xh",
+      "ig_Dha5yQEB8da"
     ],
     "used_hooks": [
       12,
@@ -1163,7 +1208,8 @@
       13,
       18,
       23,
-      11
+      11,
+      16
     ],
     "used_end_ctas": [
       7,
@@ -1205,24 +1251,28 @@
       10,
       12,
       14,
-      25
+      25,
+      28
     ],
-    "total_posts": 31,
-    "last_posted_utc": "2026-12-27T20:23:48Z",
+    "total_posts": 32,
+    "last_posted_utc": "2026-12-27T22:55:44Z",
     "used_cap_openers": [
       10,
       17,
-      12
+      12,
+      20
     ],
     "used_cap_middles": [
       6,
       8,
-      19
+      19,
+      10
     ],
     "used_ig_ctas": [
       2,
       8,
-      4
+      4,
+      11
     ]
   },
   "17841478197654065": {
@@ -1296,7 +1346,8 @@
       14,
       8,
       21,
-      19
+      19,
+      17
     ],
     "used_end_ctas": [
       3,
@@ -1338,24 +1389,28 @@
       8,
       35,
       30,
-      32
+      32,
+      22
     ],
     "total_posts": 32,
     "last_posted_utc": "2026-12-27T20:33:19Z",
     "used_cap_openers": [
       3,
       14,
-      19
+      19,
+      12
     ],
     "used_cap_middles": [
       7,
       1,
-      6
+      6,
+      3
     ],
     "used_ig_ctas": [
       11,
       1,
-      8
+      8,
+      6
     ]
   },
   "17841479670204779": {
@@ -1431,7 +1486,8 @@
       12,
       1,
       22,
-      20
+      20,
+      21
     ],
     "used_end_ctas": [
       4,
@@ -1473,24 +1529,28 @@
       7,
       25,
       22,
-      33
+      33,
+      5
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:04:48Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:42:45Z",
     "used_cap_openers": [
       19,
       23,
-      21
+      21,
+      18
     ],
     "used_cap_middles": [
       16,
       5,
-      4
+      4,
+      6
     ],
     "used_ig_ctas": [
       3,
       9,
-      1
+      1,
+      2
     ]
   },
   "17841479705178370": {
@@ -1547,7 +1607,9 @@
       "ig_Dha5yQEB8da",
       "ig_DhbVWASJbQw",
       "ig_DhdKSvdP2Ji",
-      "ig_Dhb5cTEpQg_"
+      "ig_Dhb5cTEpQg_",
+      "ig_DhdVqzKAbjp",
+      "ig_DhcHSxRgnJd"
     ],
     "used_hooks": [
       8,
@@ -1567,7 +1629,8 @@
       14,
       5,
       21,
-      20
+      20,
+      22
     ],
     "used_end_ctas": [
       11,
@@ -1609,24 +1672,28 @@
       8,
       32,
       24,
-      27
+      27,
+      29
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:18:42Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:34:39Z",
     "used_cap_openers": [
       15,
       16,
-      11
+      11,
+      5
     ],
     "used_cap_middles": [
       8,
       10,
-      9
+      9,
+      7
     ],
     "used_ig_ctas": [
       2,
       0,
-      4
+      4,
+      1
     ]
   },
   "17841479644775840": {
@@ -1704,7 +1771,8 @@
       8,
       2,
       17,
-      16
+      16,
+      22
     ],
     "used_end_ctas": [
       0,
@@ -1746,24 +1814,28 @@
       0,
       23,
       27,
-      20
+      20,
+      12
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:08:09Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:03:05Z",
     "used_cap_openers": [
       8,
       10,
-      3
+      3,
+      2
     ],
     "used_cap_middles": [
       19,
       15,
-      17
+      17,
+      18
     ],
     "used_ig_ctas": [
       0,
       6,
-      5
+      5,
+      9
     ]
   },
   "17841433916308922": {
@@ -1820,7 +1892,8 @@
       "ig_DhbFXX2A8Xh",
       "ig_DhapvwpTSmb",
       "ig_DhdPFH-A58G",
-      "ig_DhbOywuMd6P"
+      "ig_DhbOywuMd6P",
+      "ig_DQObrpJjZH0"
     ],
     "used_hooks": [
       7,
@@ -1840,7 +1913,8 @@
       10,
       22,
       11,
-      18
+      18,
+      23
     ],
     "used_end_ctas": [
       2,
@@ -1882,24 +1956,28 @@
       4,
       19,
       13,
-      11
+      11,
+      34
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:41:23Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:28:30Z",
     "used_cap_openers": [
       11,
       0,
-      18
+      18,
+      15
     ],
     "used_cap_middles": [
       15,
       16,
-      3
+      3,
+      13
     ],
     "used_ig_ctas": [
       6,
       11,
-      8
+      8,
+      4
     ]
   },
   "17841478171916035": {
@@ -1977,7 +2055,8 @@
       1,
       18,
       19,
-      7
+      7,
+      17
     ],
     "used_end_ctas": [
       5,
@@ -2019,24 +2098,28 @@
       2,
       14,
       17,
-      29
+      29,
+      4
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:27:44Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:57:48Z",
     "used_cap_openers": [
       12,
       6,
-      2
+      2,
+      0
     ],
     "used_cap_middles": [
       11,
       7,
-      12
+      12,
+      16
     ],
     "used_ig_ctas": [
       9,
       11,
-      0
+      0,
+      2
     ]
   },
   "17841479926604971": {
@@ -2114,7 +2197,8 @@
       3,
       17,
       7,
-      23
+      23,
+      16
     ],
     "used_end_ctas": [
       9,
@@ -2156,24 +2240,28 @@
       1,
       31,
       12,
-      28
+      28,
+      13
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:43:42Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:30:30Z",
     "used_cap_openers": [
       13,
       4,
-      11
+      11,
+      3
     ],
     "used_cap_middles": [
       17,
       2,
-      4
+      4,
+      19
     ],
     "used_ig_ctas": [
       6,
       0,
-      3
+      3,
+      7
     ]
   },
   "17841478650572157": {
@@ -2249,7 +2337,8 @@
       14,
       16,
       18,
-      20
+      20,
+      12
     ],
     "used_end_ctas": [
       2,
@@ -2291,24 +2380,28 @@
       6,
       30,
       23,
-      2
+      2,
+      24
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:29:28Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:01:08Z",
     "used_cap_openers": [
       22,
       8,
-      7
+      7,
+      19
     ],
     "used_cap_middles": [
       14,
       3,
-      15
+      15,
+      13
     ],
     "used_ig_ctas": [
       4,
       1,
-      11
+      11,
+      7
     ]
   },
   "17841480133003419": {
@@ -2382,7 +2475,8 @@
       6,
       5,
       18,
-      16
+      16,
+      20
     ],
     "used_end_ctas": [
       1,
@@ -2424,24 +2518,28 @@
       4,
       13,
       15,
-      23
+      23,
+      32
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:09:56Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:53:36Z",
     "used_cap_openers": [
       2,
       13,
-      5
+      5,
+      6
     ],
     "used_cap_middles": [
       2,
       12,
-      0
+      0,
+      11
     ],
     "used_ig_ctas": [
       5,
       2,
-      3
+      3,
+      7
     ]
   },
   "17841480000162299": {
@@ -2516,7 +2614,8 @@
       7,
       17,
       20,
-      5
+      5,
+      22
     ],
     "used_end_ctas": [
       1,
@@ -2558,24 +2657,28 @@
       7,
       33,
       26,
-      21
+      21,
+      16
     ],
-    "total_posts": 36,
-    "last_posted_utc": "2026-12-27T20:39:33Z",
+    "total_posts": 37,
+    "last_posted_utc": "2026-12-27T22:36:42Z",
     "used_cap_openers": [
       18,
       20,
-      15
+      15,
+      1
     ],
     "used_cap_middles": [
       5,
       11,
-      16
+      16,
+      8
     ],
     "used_ig_ctas": [
       2,
       7,
-      11
+      11,
+      8
     ]
   },
   "17841479651277740": {
@@ -2647,7 +2750,8 @@
       10,
       9,
       16,
-      21
+      21,
+      19
     ],
     "used_end_ctas": [
       9,
@@ -2689,24 +2793,28 @@
       6,
       10,
       20,
-      14
+      14,
+      19
     ],
-    "total_posts": 34,
-    "last_posted_utc": "2026-12-27T18:38:35Z",
+    "total_posts": 35,
+    "last_posted_utc": "2026-12-27T22:46:36Z",
     "used_cap_openers": [
       4,
       1,
-      20
+      20,
+      11
     ],
     "used_cap_middles": [
       18,
       13,
-      5
+      5,
+      9
     ],
     "used_ig_ctas": [
       0,
       1,
-      2
+      2,
+      10
     ]
   },
   "17841479949463812": {
@@ -2782,7 +2890,8 @@
       7,
       20,
       2,
-      21
+      21,
+      16
     ],
     "used_end_ctas": [
       9,
@@ -2824,24 +2933,28 @@
       10,
       1,
       19,
-      16
+      16,
+      15
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:11:42Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:40:57Z",
     "used_cap_openers": [
       7,
       11,
-      0
+      0,
+      16
     ],
     "used_cap_middles": [
       12,
       15,
-      18
+      18,
+      5
     ],
     "used_ig_ctas": [
       1,
       9,
-      0
+      0,
+      11
     ]
   },
   "17841432607615622": {
@@ -2895,7 +3008,8 @@
       "ig_DhQztDChJFW",
       "ig_DQOSfQXjfbJ",
       "ig_DQObm-FDc-x",
-      "ig_DhdPFH-A58G"
+      "ig_DhdPFH-A58G",
+      "ig_DhdVqzKAbjp"
     ],
     "used_hooks": [
       10,
@@ -2915,7 +3029,8 @@
       14,
       21,
       20,
-      12
+      12,
+      18
     ],
     "used_end_ctas": [
       7,
@@ -2957,24 +3072,28 @@
       2,
       18,
       25,
-      30
+      30,
+      31
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:01:05Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:19:07Z",
     "used_cap_openers": [
       17,
       9,
-      14
+      14,
+      4
     ],
     "used_cap_middles": [
       9,
       15,
-      6
+      6,
+      14
     ],
     "used_ig_ctas": [
       10,
       8,
-      6
+      6,
+      5
     ]
   },
   "17841479979046785": {
@@ -3054,7 +3173,8 @@
       3,
       22,
       12,
-      19
+      19,
+      20
     ],
     "used_end_ctas": [
       5,
@@ -3096,24 +3216,28 @@
       3,
       34,
       11,
-      26
+      26,
+      25
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T19:54:03Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:26:12Z",
     "used_cap_openers": [
       9,
       19,
-      23
+      23,
+      8
     ],
     "used_cap_middles": [
       10,
       17,
-      16
+      16,
+      1
     ],
     "used_ig_ctas": [
       5,
       4,
-      7
+      7,
+      6
     ]
   },
   "17841480170081636": {
@@ -3190,7 +3314,8 @@
       0,
       21,
       9,
-      23
+      23,
+      16
     ],
     "used_end_ctas": [
       0,
@@ -3232,24 +3357,28 @@
       0,
       24,
       32,
-      18
+      18,
+      23
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T19:51:38Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:50:59Z",
     "used_cap_openers": [
       16,
       9,
-      4
+      4,
+      17
     ],
     "used_cap_middles": [
       0,
       17,
-      13
+      13,
+      18
     ],
     "used_ig_ctas": [
       3,
       6,
-      10
+      10,
+      1
     ]
   },
   "17841479762598088": {
@@ -3325,7 +3454,8 @@
       15,
       19,
       17,
-      0
+      0,
+      21
     ],
     "used_end_ctas": [
       11,
@@ -3367,24 +3497,28 @@
       5,
       29,
       21,
-      15
+      15,
+      18
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:21:14Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:32:15Z",
     "used_cap_openers": [
       6,
       12,
-      18
+      18,
+      13
     ],
     "used_cap_middles": [
       1,
       9,
-      11
+      11,
+      17
     ],
     "used_ig_ctas": [
       10,
       3,
-      2
+      2,
+      9
     ]
   },
   "17841479689911700": {
@@ -3440,7 +3574,8 @@
       "ig_DhQztDChJFW",
       "ig_DQOSfQXjfbJ",
       "ig_Dhbi9hOM4Ve",
-      "ig_DhdVqzKAbjp"
+      "ig_DhdVqzKAbjp",
+      "ig_DhbzZ_Pv8md"
     ],
     "used_hooks": [
       9,
@@ -3460,7 +3595,8 @@
       10,
       15,
       23,
-      16
+      16,
+      17
     ],
     "used_end_ctas": [
       2,
@@ -3502,24 +3638,28 @@
       3,
       21,
       34,
-      0
+      0,
+      27
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:25:43Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T22:21:37Z",
     "used_cap_openers": [
       21,
       7,
-      1
+      1,
+      9
     ],
     "used_cap_middles": [
       8,
       0,
-      3
+      3,
+      4
     ],
     "used_ig_ctas": [
       0,
       9,
-      4
+      4,
+      10
     ]
   },
   "yt_2": {
@@ -3576,7 +3716,8 @@
       "ig_Dha5yQEB8da",
       "ig_DhapvwpTSmb",
       "ig_DQObm-FDc-x",
-      "ig_DhbFXX2A8Xh"
+      "ig_DhbFXX2A8Xh",
+      "ig_DhcHSxRgnJd"
     ],
     "used_hooks": [
       14,
@@ -3596,7 +3737,8 @@
       9,
       17,
       4,
-      23
+      23,
+      18
     ],
     "used_end_ctas": [
       9,
@@ -3638,24 +3780,28 @@
       9,
       28,
       21,
-      1
+      1,
+      33
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:47:46Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:11:34Z",
     "used_cap_openers": [
       20,
       14,
-      22
+      22,
+      19
     ],
     "used_cap_middles": [
       15,
       2,
-      14
+      14,
+      5
     ],
     "used_yt_ctas": [
       7,
       4,
-      11
+      11,
+      5
     ]
   },
   "yt_1": {
@@ -3712,7 +3858,8 @@
       "ig_DhapvwpTSmb",
       "ig_DQObrpJjZH0",
       "ig_Dha5yQEB8da",
-      "ig_DhbFXX2A8Xh"
+      "ig_DhbFXX2A8Xh",
+      "ig_Dhd6Pu7sY9q"
     ],
     "used_hooks": [
       10,
@@ -3732,7 +3879,8 @@
       4,
       19,
       1,
-      23
+      23,
+      18
     ],
     "used_end_ctas": [
       4,
@@ -3774,24 +3922,28 @@
       10,
       0,
       34,
-      29
+      29,
+      28
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:51:15Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:12:31Z",
     "used_cap_openers": [
       20,
       18,
-      14
+      14,
+      11
     ],
     "used_cap_middles": [
       9,
       4,
-      7
+      7,
+      3
     ],
     "used_yt_ctas": [
       11,
       5,
-      7
+      7,
+      6
     ]
   },
   "yt_3": {
@@ -3845,7 +3997,8 @@
       "ig_DhP8zmshzRP",
       "ig_DhQztDChJFW",
       "ig_DQObv_MjW5S",
-      "ig_Dha5yQEB8da"
+      "ig_Dha5yQEB8da",
+      "ig_DhdKSvdP2Ji"
     ],
     "used_hooks": [
       14,
@@ -3865,7 +4018,8 @@
       4,
       16,
       17,
-      2
+      2,
+      20
     ],
     "used_end_ctas": [
       9,
@@ -3907,24 +4061,28 @@
       3,
       34,
       5,
-      27
+      27,
+      16
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:45:48Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:17:57Z",
     "used_cap_openers": [
       19,
       2,
-      6
+      6,
+      7
     ],
     "used_cap_middles": [
       6,
       9,
-      11
+      11,
+      19
     ],
     "used_yt_ctas": [
       3,
       11,
-      2
+      2,
+      10
     ]
   },
   "yt_0": {
@@ -3979,7 +4137,8 @@
       "ig_DhP8zmshzRP",
       "ig_DhQztDChJFW",
       "ig_DhbFXX2A8Xh",
-      "ig_DhbOywuMd6P"
+      "ig_DhbOywuMd6P",
+      "ig_DQOSfQXjfbJ"
     ],
     "used_hooks": [
       14,
@@ -3999,7 +4158,8 @@
       7,
       3,
       19,
-      18
+      18,
+      16
     ],
     "used_end_ctas": [
       4,
@@ -4041,24 +4201,28 @@
       10,
       3,
       13,
-      24
+      24,
+      16
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:44:55Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:13:26Z",
     "used_cap_openers": [
       12,
       4,
-      23
+      23,
+      6
     ],
     "used_cap_middles": [
       9,
       15,
-      11
+      11,
+      6
     ],
     "used_yt_ctas": [
       5,
       3,
-      1
+      1,
+      9
     ]
   },
   "yt_7": {
@@ -4137,7 +4301,8 @@
       11,
       22,
       18,
-      1
+      1,
+      20
     ],
     "used_end_ctas": [
       1,
@@ -4179,24 +4344,28 @@
       10,
       6,
       17,
-      27
+      27,
+      15
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:48:57Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:15:33Z",
     "used_cap_openers": [
       4,
       19,
-      20
+      20,
+      23
     ],
     "used_cap_middles": [
       3,
       7,
-      16
+      16,
+      8
     ],
     "used_yt_ctas": [
       9,
       10,
-      6
+      6,
+      0
     ]
   },
   "yt_6": {
@@ -4252,7 +4421,9 @@
       "ig_DQObv_MjW5S",
       "ig_DhapvwpTSmb",
       "ig_DQOSfQXjfbJ",
-      "ig_Dhb5cTEpQg_"
+      "ig_Dhb5cTEpQg_",
+      "ig_DhdKSvdP2Ji",
+      "ig_Dhdehp7OvLu"
     ],
     "used_hooks": [
       2,
@@ -4272,7 +4443,8 @@
       13,
       4,
       21,
-      18
+      18,
+      17
     ],
     "used_end_ctas": [
       10,
@@ -4314,24 +4486,28 @@
       9,
       5,
       19,
-      12
+      12,
+      30
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:44:02Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:16:46Z",
     "used_cap_openers": [
       6,
       16,
-      11
+      11,
+      18
     ],
     "used_cap_middles": [
       7,
       0,
-      18
+      18,
+      19
     ],
     "used_yt_ctas": [
       4,
       2,
-      0
+      0,
+      8
     ]
   },
   "yt_5": {
@@ -4387,7 +4563,8 @@
       "ig_DQObm-FDc-x",
       "ig_Dha5yQEB8da",
       "ig_Dhbi9hOM4Ve",
-      "ig_DhdEp9MJpFE"
+      "ig_DhdEp9MJpFE",
+      "ig_DhbFXX2A8Xh"
     ],
     "used_hooks": [
       12,
@@ -4407,7 +4584,8 @@
       15,
       10,
       23,
-      17
+      17,
+      18
     ],
     "used_end_ctas": [
       4,
@@ -4449,24 +4627,28 @@
       8,
       31,
       16,
-      13
+      13,
+      17
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:50:00Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:14:26Z",
     "used_cap_openers": [
       11,
       13,
-      19
+      19,
+      15
     ],
     "used_cap_middles": [
       18,
       9,
-      6
+      6,
+      13
     ],
     "used_yt_ctas": [
       6,
       0,
-      8
+      8,
+      7
     ]
   },
   "yt_4": {
@@ -4521,7 +4703,8 @@
       "ig_DhQztDChJFW",
       "ig_DhP8zmshzRP",
       "ig_Dha5yQEB8da",
-      "ig_DhbFXX2A8Xh"
+      "ig_DhbFXX2A8Xh",
+      "ig_DhdVqzKAbjp"
     ],
     "used_hooks": [
       9,
@@ -4541,7 +4724,8 @@
       5,
       22,
       21,
-      8
+      8,
+      20
     ],
     "used_end_ctas": [
       7,
@@ -4583,24 +4767,28 @@
       6,
       22,
       16,
-      5
+      5,
+      15
     ],
-    "total_posts": 50,
-    "last_posted_utc": "2026-12-27T20:46:40Z",
+    "total_posts": 51,
+    "last_posted_utc": "2026-12-27T23:19:08Z",
     "used_cap_openers": [
       22,
       7,
-      9
+      9,
+      15
     ],
     "used_cap_middles": [
       7,
       14,
-      9
+      9,
+      3
     ],
     "used_yt_ctas": [
       8,
       6,
-      3
+      3,
+      4
     ]
   }
 }
